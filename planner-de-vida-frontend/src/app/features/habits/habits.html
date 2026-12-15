@@ -1,0 +1,215 @@
+<div class="habits-page">
+  <header class="habits-hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><mat-icon>auto_awesome</mat-icon> ROTINA</span>
+      <h1>Hábitos</h1>
+      <p>Pequenas ações repetidas criam uma vida que combina com você.</p>
+    </div>
+
+    <button type="button" class="primary-action" (click)="add()">
+      <mat-icon>add</mat-icon>
+      <span>Novo hábito</span>
+    </button>
+  </header>
+
+  @if (error) {
+    <div class="status-message error">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ error }}</span>
+    </div>
+  }
+
+  <section class="habit-summary">
+    <div class="summary-card">
+      <span class="summary-icon"><mat-icon>check_circle</mat-icon></span>
+      <div>
+        <small>Hábitos ativos</small>
+        <strong>{{ items.length }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <span class="summary-icon progress"><mat-icon>trending_up</mat-icon></span>
+      <div>
+        <small>Hoje</small>
+        <strong>{{ completedToday() }} / {{ items.length }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-card month">
+      <span class="summary-icon"><mat-icon>calendar_today</mat-icon></span>
+      <div>
+        <small>Este mês</small>
+        <strong>{{ monthDays.length }} dias</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="habit-board">
+    <div class="board-head">
+      <div>
+        <span class="board-kicker">ACOMPANHAMENTO</span>
+        <h2>Constância do mês</h2>
+      </div>
+      <div class="today-badge"><span></span> Hoje</div>
+    </div>
+
+    @if (loading) {
+      <div class="loading-state">
+        <mat-icon>hourglass_top</mat-icon>
+        <span>Carregando seus hábitos...</span>
+      </div>
+    } @else {
+      <div class="habit-tracker-shell">
+        <div class="habit-labels">
+          <div class="habit-name-head">HÁBITO</div>
+
+          @for (h of items; track h.id; let i = $index) {
+            <div class="habit-tracker-name">
+              <span class="habit-color" [style.--habit-color]="habitColor(i)"></span>
+
+              <button type="button" class="habit-name" (click)="toggle(h)">
+                {{ h.name }}
+              </button>
+
+              <button
+                type="button"
+                class="habit-delete"
+                (click)="deleteHabit(h)"
+                [attr.aria-label]="'Excluir hábito ' + h.name"
+                [attr.title]="'Excluir ' + h.name"
+              >
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </div>
+          } @empty {
+            <div class="empty-row">
+              <span class="empty-icon"><mat-icon>spa</mat-icon></span>
+              <strong>Nenhum hábito ainda</strong>
+              <small>Crie seu primeiro hábito e comece a acompanhar sua constância.</small>
+            </div>
+          }
+        </div>
+
+        @if (items.length > 0) {
+          <div class="habit-tracker-scroll" #boardScroll>
+            <div class="habit-days" [style.--habit-days]="monthDays.length" [style.--habit-rows]="items.length + 1">
+              @for (day of monthDays; track day.date; let dayIndex = $index) {
+                @if (day.isToday) {
+                  <div
+                    class="habit-today-highlight"
+                    [style.--today-index]="dayIndex"
+                    aria-hidden="true"
+                  ></div>
+                }
+
+                <div
+                  class="habit-date"
+                  [class.today]="day.isToday"
+                  [style.grid-column]="dayIndex + 1"
+                  [style.grid-row]="1"
+                >
+                  {{ day.day }}
+                </div>
+              }
+
+              @for (h of items; track h.id; let i = $index) {
+                @for (day of monthDays; track day.date; let dayIndex = $index) {
+                  <button
+                    type="button"
+                    class="habit-dot"
+                    [class.completed]="isCompleted(h.id, day.date)"
+                    [class.today]="day.isToday"
+                    [class.future]="isFutureDate(day.date)"
+                    [style.--habit-color]="habitColor(i)"
+                    [style.grid-column]="dayIndex + 1"
+                    [style.grid-row]="i + 2"
+                    [attr.title]="isFutureDate(day.date) ? 'Não é possível marcar hábitos em dias futuros' : h.name + ' — dia ' + day.day + (day.isToday ? ' — HOJE' : '')"
+                    [attr.aria-label]="isFutureDate(day.date) ? 'Dia futuro. Não é possível marcar este hábito.' : h.name + ' — dia ' + day.day + (day.isToday ? ' — hoje' : '') + (isCompleted(h.id, day.date) ? ': concluído' : ': não concluído')"
+                    [disabled]="isFutureDate(day.date)"
+                    (click)="toggleDay(h, day.date)"
+                  >
+                    @if (isCompleted(h.id, day.date)) {
+                      <mat-icon>check</mat-icon>
+                    }
+                  </button>
+                }
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <p class="habit-tip">
+    <mat-icon>touch_app</mat-icon>
+    Toque em um círculo para marcar o dia. O verde indica os dias concluídos.
+  </p>
+
+  @if (showHabitForm) {
+    <div class="habit-modal-backdrop" (click)="closeHabitForm()">
+      <section class="habit-form-modal" role="dialog" aria-modal="true" aria-labelledby="new-habit-title" (click)="$event.stopPropagation()">
+        <button type="button" class="habit-modal-close" (click)="closeHabitForm()" aria-label="Fechar">
+          <mat-icon>close</mat-icon>
+        </button>
+        <div class="habit-form-icon"><mat-icon>check_circle</mat-icon></div>
+        <span class="habit-form-kicker">NOVO HÁBITO</span>
+        <h2 id="new-habit-title">Criar um novo hábito</h2>
+        <p>Escolha uma ação simples para acompanhar todos os dias.</p>
+
+        <form (ngSubmit)="saveHabit()">
+          <label class="habit-form-label" for="habit-name">Nome do hábito</label>
+          <input
+            id="habit-name"
+            name="habitName"
+            class="habit-form-input"
+            type="text"
+            maxlength="80"
+            autocomplete="off"
+            placeholder="Ex.: Beber água"
+            [(ngModel)]="newHabitName"
+            [disabled]="savingHabit"
+            autofocus
+          />
+
+          <div class="habit-form-actions">
+            <button type="button" class="habit-cancel" (click)="closeHabitForm()" [disabled]="savingHabit">Cancelar</button>
+            <button type="submit" class="habit-confirm-create" [disabled]="savingHabit || !newHabitName.trim()">
+              @if (savingHabit) {
+                <mat-icon class="habit-button-spin">hourglass_top</mat-icon>
+                Criando...
+              } @else {
+                <mat-icon>add</mat-icon>
+                Criar hábito
+              }
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+
+  @if (confirmDeleteHabit) {
+    <div class="habit-modal-backdrop" (click)="cancelDeleteHabit()">
+      <section class="habit-delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-habit-title" (click)="$event.stopPropagation()">
+        <button type="button" class="habit-modal-close" (click)="cancelDeleteHabit()" aria-label="Fechar">
+          <mat-icon>close</mat-icon>
+        </button>
+        <div class="habit-delete-icon"><mat-icon>delete_outline</mat-icon></div>
+        <span class="habit-delete-kicker">EXCLUIR HÁBITO</span>
+        <h2 id="delete-habit-title">Excluir “{{ confirmDeleteHabit.name }}”?</h2>
+        <p>As marcações desse hábito também serão excluídas. Essa ação não pode ser desfeita.</p>
+
+        <div class="habit-delete-actions">
+          <button type="button" class="habit-cancel" (click)="cancelDeleteHabit()">Cancelar</button>
+          <button type="button" class="habit-confirm-delete" (click)="confirmDeleteHabitItem()">
+            <mat-icon>delete</mat-icon>
+            Excluir hábito
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+
+</div>

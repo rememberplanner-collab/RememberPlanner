@@ -1,0 +1,1 @@
+ALTER TABLE planner_events ADD COLUMN IF NOT EXISTS urgency VARCHAR(20) NOT NULL DEFAULT 'good';

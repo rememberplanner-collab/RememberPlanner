@@ -1,0 +1,248 @@
+<div class="monthly-page">
+  <button type="button" class="page-back-button" (click)="goBack()" aria-label="Voltar para a página anterior" title="Voltar">‹</button>
+  <header class="monthly-heading">
+    <div class="monthly-title">
+      <span>PLANEJAMENTO</span>
+      <h1>Minha Agenda de {{ monthLabel }}</h1>
+      <p>Todos os compromissos da agenda diária e do planner semanal, sincronizados automaticamente.</p>
+    </div>
+
+    <div class="monthly-actions">
+      <button type="button" (click)="previousMonth()" aria-label="Mês anterior">‹</button>
+      <button type="button" class="today-button" (click)="goToToday()">Hoje</button>
+      <strong>{{ monthLabel }}</strong>
+      <button type="button" (click)="nextMonth()" aria-label="Próximo mês">›</button>
+    </div>
+  </header>
+
+  <div class="monthly-add-row">
+    <button type="button" class="add-event-button" (click)="openAddEvent()">＋ Acrescentar compromisso</button>
+  </div>
+
+  @if (error) {
+    <div class="monthly-error">{{ error }}</div>
+  }
+  @if (refreshError) {
+    <div class="monthly-error" role="status">{{ refreshError }}</div>
+  }
+
+  <section class="calendar-card">
+    <div class="week-header">
+      @for (label of weekLabels; track label) {
+        <div>{{ label }}</div>
+      }
+    </div>
+
+    <div #calendarGrid class="calendar-grid">
+      @for (day of calendarDays; track day.date) {
+        <article
+          class="calendar-day"
+          [class.other-month]="!day.currentMonth"
+          [class.today]="day.today"
+          [class.drag-over]="dragOverDate === day.date"
+          (dragover)="allowDayDrop(day.date, $event)"
+          (dragleave)="leaveDayDrop(day.date)"
+          (drop)="dropEvent(day.date, $event)"
+        >
+          <div class="day-number">
+            <span>{{ day.day }}</span>
+            @if (day.today) {
+              <small>Hoje</small>
+            }
+          </div>
+
+          <div class="day-events">
+            @for (event of eventsFor(day.date); track trackEvent(event)) {
+              <div
+                class="month-event"
+                [class.urgent]="event.icon === '⚠️' || event.icon === '🚨'"
+                [title]="event.description || event.title"
+                draggable="true"
+                (dragstart)="dragEvent(event, $event)"
+                (dragend)="endDrag()"
+                (click)="openEditEvent(event, $event)"
+                role="button"
+                tabindex="0"
+              >
+                <span class="event-icon">{{ event.icon || '📌' }}</span>
+                <span class="event-info">
+                  <strong>{{ event.title }}</strong>
+                  @if (event.startTime) {
+                    <small>{{ eventTime(event) }}{{ event.endTime ? ' – ' + event.endTime.slice(0, 5) : '' }}</small>
+                  }
+                </span>
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (loading) {
+      <div class="calendar-loading">Carregando compromissos...</div>
+    }
+  </section>
+
+  <section class="monthly-notes">
+    <div class="notes-heading">
+      <div>
+        <span>ANOTAÇÕES</span>
+        <h2>Anotações do mês</h2>
+      </div>
+      <button type="button" class="monthly-note-add-button" (click)="openNewMonthlyAnnotation()">＋ Nova anotação</button>
+    </div>
+    <small class="monthly-notes-hint">Organizadas por dia neste mês e salvas neste dispositivo.</small>
+    @if (monthlyAnnotationError) {
+      <div class="monthly-error" role="alert">{{ monthlyAnnotationError }}</div>
+    }
+    @if (sortedMonthlyAnnotations.length) {
+      <div class="monthly-annotations-list">
+        @for (annotation of sortedMonthlyAnnotations; track annotation.id) {
+          <article class="monthly-annotation-card">
+            <div class="monthly-annotation-head">
+              <time>{{ formatAnnotationDate(annotation.date) }}</time>
+              @if (confirmDeleteMonthlyAnnotationId === annotation.id) {
+                <div class="monthly-annotation-confirm">
+                  <span>Excluir anotação?</span>
+                  <button type="button" (click)="confirmDeleteMonthlyAnnotation()">Excluir</button>
+                  <button type="button" (click)="cancelDeleteMonthlyAnnotation()">Cancelar</button>
+                </div>
+              } @else {
+                <div class="monthly-annotation-actions">
+                  <button type="button" (click)="editMonthlyAnnotation(annotation)">Editar</button>
+                  <button type="button" class="delete" (click)="requestDeleteMonthlyAnnotation(annotation.id)">Excluir</button>
+                </div>
+              }
+            </div>
+            <p>{{ annotation.text }}</p>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="monthly-annotations-empty">Nenhuma anotação neste mês. Crie uma; o campo de texto virá em branco.</div>
+    }
+  </section>
+
+  @if (showMonthlyAnnotationModal) {
+    <div class="modal-backdrop" (click)="closeMonthlyAnnotationModal()">
+      <section class="event-modal annotation-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="monthly-annotation-title">
+        <div class="modal-head">
+          <div>
+            <span class="modal-kicker">{{ editingMonthlyAnnotationId ? 'EDITAR ANOTAÇÃO' : 'NOVA ANOTAÇÃO' }}</span>
+            <h2 id="monthly-annotation-title">{{ editingMonthlyAnnotationId ? 'Anotação do mês' : 'Nova anotação do mês' }}</h2>
+          </div>
+          <button type="button" class="modal-close" (click)="closeMonthlyAnnotationModal()" aria-label="Fechar">×</button>
+        </div>
+        <div class="event-form">
+          <label class="full-field">
+            <span>Dia</span>
+            <input type="date" [(ngModel)]="monthlyAnnotationDate" [min]="annotationMonthStart" [max]="annotationMonthEnd">
+          </label>
+          <label class="full-field">
+            <span>Anotação</span>
+            <textarea rows="6" [(ngModel)]="monthlyAnnotationText" placeholder="Escreva sua anotação..."></textarea>
+          </label>
+        </div>
+        @if (monthlyAnnotationError) {
+          <div class="monthly-error" role="alert">{{ monthlyAnnotationError }}</div>
+        }
+        <div class="modal-footer annotation-modal-footer">
+          <button type="button" class="cancel-modal-button" (click)="closeMonthlyAnnotationModal()">Cancelar</button>
+          <button type="button" class="save-modal-button" [disabled]="!monthlyAnnotationText.trim()" (click)="saveMonthlyAnnotation()">Salvar anotação</button>
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (showEventForm) {
+    <div class="modal-backdrop" (click)="closeAddEvent()">
+      <section class="event-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div>
+            <span class="modal-kicker">{{ editingEvent ? 'EDITAR COMPROMISSO' : 'NOVO COMPROMISSO' }}</span>
+            <h2>{{ editingEvent ? 'Atualize seu planejamento' : 'Planeje este momento' }}</h2>
+          </div>
+          <button type="button" class="modal-close" (click)="closeAddEvent()" aria-label="Fechar">×</button>
+        </div>
+
+        <div class="event-form">
+          <label class="full-field">
+            <span>Título</span>
+            <input [(ngModel)]="eventForm.title" maxlength="120" placeholder="Ex.: Estudar para a prova">
+          </label>
+
+          <label>
+            <span>🔁 Repetir</span>
+            <select [(ngModel)]="eventForm.repeat">
+              <option value="none">Não repetir</option>
+              <option value="daily">Todos os dias</option>
+              <option value="weekly">Toda semana</option>
+              <option value="monthly">Todo mês</option>
+            </select>
+          </label>
+          @if (eventForm.repeat !== 'none') {
+            <label>
+              <span>Repetir até</span>
+              <input type="date" [(ngModel)]="eventForm.repeatUntil">
+            </label>
+          }
+
+          <label class="full-field">
+            <span>Descrição</span>
+            <textarea [(ngModel)]="eventForm.description" rows="3"></textarea>
+          </label>
+
+          <label>
+            <span>Dia</span>
+            <input type="date" [(ngModel)]="eventForm.eventDate">
+          </label>
+
+          <label>
+            <span>Início</span>
+            <input type="time" [(ngModel)]="eventForm.startTime">
+          </label>
+
+          <label>
+            <span>Fim</span>
+            <input type="time" [(ngModel)]="eventForm.endTime">
+          </label>
+
+          <label>
+            <span>Importância do compromisso</span>
+            <select [(ngModel)]="eventForm.urgency">
+              <option value="good">🟢 Flexível</option>
+              <option value="attention">🟡 Importante</option>
+              <option value="no-delay">🔴 Essencial, não pode faltar</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Ícone</span>
+            <select [(ngModel)]="eventForm.icon">
+              <option value="📌">📌 Geral</option>
+              <option value="📚">📚 Estudos</option>
+              <option value="💼">💼 Trabalho</option>
+              <option value="🏃">🏃 Exercício</option>
+              <option value="❤️">❤️ Pessoal</option>
+              <option value="🏥">🏥 Saúde</option>
+              <option value="☕">☕ Pausa</option>
+              <option value="🧪">🧪 Exame</option>
+              <option value="📅">📅 Agenda</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          @if (editingEvent) {
+            <button type="button" class="delete-event-button" (click)="deleteEvent()" [disabled]="savingEvent">Apagar</button>
+          }
+          <span class="footer-spacer"></span>
+          <button type="button" class="cancel-modal-button" (click)="closeAddEvent()">Cancelar</button>
+          <button type="button" class="save-modal-button" (click)="saveNewEvent()" [disabled]="savingEvent || !eventForm.title.trim() || !eventForm.eventDate">
+            {{ savingEvent ? 'Salvando...' : 'Salvar' }}
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</div>

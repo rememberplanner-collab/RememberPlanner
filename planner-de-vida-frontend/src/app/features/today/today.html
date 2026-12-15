@@ -1,0 +1,535 @@
+@if (medicationAlarmVisible) {
+  <div class="medication-alarm" role="alert">
+    <div class="medication-alarm-icon">💊</div>
+    <div class="medication-alarm-copy">
+      <strong>Hora do medicamento</strong>
+      <span>{{ medicationAlarmMessage }}</span>
+    </div>
+    <div class="medication-alarm-actions">
+      <button type="button" class="medication-alarm-take" (click)="takeMedicationFromAlarm()">Marcar como tomado</button>
+      <button type="button" class="medication-alarm-close" (click)="dismissMedicationAlarm()" aria-label="Fechar">×</button>
+    </div>
+  </div>
+}
+
+@if (loading) {
+  <div class="loading">Carregando seu dia...</div>
+}
+
+@if (!loading && error) {
+  <div class="error">{{ error }}</div>
+}
+
+@if (!loading && refreshError) {
+  <div class="error" role="status">{{ refreshError }}</div>
+}
+
+@if (!loading && !error && data) {
+<div class="dashboard" [class.board-first]="screenPreferences.homeOrder === 'board'" [class.weekly-first]="screenPreferences.homeOrder === 'weekly'" [class.magnet-placement-mode]="selectedBoardId || selectedRecurringId" [class.compact-agenda]="!screenPreferences.medications && !screenPreferences.habits">
+  <section class="welcome">
+    <div class="welcome-identity">
+      <div class="welcome-info">
+        <div class="greeting-text">
+          <img
+            class="greeting-brain"
+            src="assets/cerebro.png"
+            alt=""
+            aria-hidden="true"
+          >
+          <span class="greeting-copy">{{ greeting }}, {{ data.user.name }}</span>
+        </div>
+
+        <div class="date"><mat-icon aria-hidden="true">calendar_month</mat-icon><span>{{ formatDateHeader(data.date) }}</span></div>
+
+        <div class="mood-check">
+          <span>Como você está hoje?</span>
+
+          @for (option of moodOptions; track option.mood) {
+            <div class="mood-choice">
+              <button
+                type="button"
+                [disabled]="moodSaving"
+                [class.selected]="dayMood === option.mood"
+                (click)="setDayMood(option.mood)"
+                [attr.aria-label]="'Estou ' + option.label"
+              >
+                <span class="mood-emoji">{{ option.emoji }}</span>
+              </button>
+              <small class="mood-label">{{ option.label }}</small>
+            </div>
+          }
+          @if (moodSaving) {
+            <small class="mood-save-status" role="status">Salvando...</small>
+          }
+          @if (moodHistoryError) {
+            <small class="mood-save-error" role="alert">{{ moodHistoryError }}</small>
+          }
+          @if (moodActionError) {
+            <small class="mood-save-error" role="alert">{{ moodActionError }}</small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="welcome-spacer" aria-hidden="true"></div>
+  </section>
+
+  <details class="mood-history-panel" (toggle)="scrollMoodChartToToday()">
+    <summary>
+      <span>Como meus sentimentos têm mudado?</span>
+      <span class="mood-history-summary-hint">Ver histórico e gráfico</span>
+    </summary>
+
+    @if (moodHistoryLoading) {
+      <p class="mood-history-empty" role="status">Carregando seus registros...</p>
+    } @else if (moodEntries.length === 0 && !moodHistoryError) {
+      <p class="mood-history-empty">Seus registros aparecerão aqui. Escolha um sentimento para começar.</p>
+    } @else if (moodEntries.length > 0) {
+      <section class="mood-chart-section" aria-label="Gráfico de registros de sentimentos">
+        <h2>Registros por dia <span>(últimos 14 dias)</span></h2>
+        <div class="mood-chart-scroll" #moodChartScroll>
+          <div class="mood-chart">
+            @for (day of moodChartDays; track day.date) {
+              <div class="mood-chart-day" [attr.aria-label]="day.label + ': ' + day.total + ' registros'">
+                <div class="mood-chart-bar" [title]="day.label + ': ' + day.total + ' registros'">
+                  @for (segment of day.segments; track segment.mood) {
+                    @if (segment.count > 0) {
+                      <span
+                        class="mood-chart-segment"
+                        [class.mood-chart-happy]="segment.mood === 'happy'"
+                        [class.mood-chart-sad]="segment.mood === 'sad'"
+                        [class.mood-chart-apathetic]="segment.mood === 'apathetic'"
+                        [class.mood-chart-anxious]="segment.mood === 'anxious'"
+                        [class.mood-chart-angry]="segment.mood === 'angry'"
+                        [class.mood-chart-fatigued]="segment.mood === 'fatigued'"
+                        [style.height.%]="segment.height"
+                        [attr.title]="moodLabel(segment.mood) + ': ' + segment.count"
+                      ></span>
+                    }
+                  }
+                </div>
+                <small>{{ day.day }}</small>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="mood-chart-legend">
+          @for (option of moodOptions; track option.mood) {
+            <span>
+              <i
+                [class.mood-chart-happy]="option.mood === 'happy'"
+                [class.mood-chart-sad]="option.mood === 'sad'"
+                [class.mood-chart-apathetic]="option.mood === 'apathetic'"
+                [class.mood-chart-anxious]="option.mood === 'anxious'"
+                [class.mood-chart-angry]="option.mood === 'angry'"
+                [class.mood-chart-fatigued]="option.mood === 'fatigued'"
+              ></i>
+              {{ option.emoji }} {{ option.label }}
+            </span>
+          }
+        </div>
+      </section>
+
+      <section class="mood-timeline-section" aria-label="Linha do tempo de sentimentos">
+        <h2>Seus registros</h2>
+        @for (day of moodTimeline; track day.date) {
+          <div class="mood-timeline-day">
+            <h3>{{ day.label }}</h3>
+            @for (entry of day.entries; track entry.id) {
+              <div class="mood-timeline-entry">
+                @if (editingMoodEntryId === entry.id) {
+                  <select [(ngModel)]="editingMoodValue" [disabled]="moodSaving" aria-label="Editar sentimento">
+                    @for (option of moodOptions; track option.mood) {
+                      <option [value]="option.mood">{{ option.emoji }} {{ option.label }}</option>
+                    }
+                  </select>
+                  <div class="mood-entry-actions">
+                    <button type="button" (click)="saveMoodEdit()" [disabled]="moodSaving">Salvar</button>
+                    <button type="button" class="mood-entry-cancel" (click)="cancelMoodEdit()" [disabled]="moodSaving">Cancelar</button>
+                  </div>
+                } @else {
+                  <span class="mood-entry-label">{{ moodEmoji(entry.mood) }} {{ moodLabel(entry.mood) }}</span>
+                  <time>{{ moodTimeLabel(entry.recordedAt) }}</time>
+                  <button type="button" class="mood-entry-edit" (click)="editMoodEntry(entry)">Editar</button>
+                }
+              </div>
+            }
+          </div>
+        }
+        @if (moodEntries.length > 20) {
+          <button type="button" class="mood-history-toggle" (click)="showAllMoodEntries = !showAllMoodEntries">
+            {{ showAllMoodEntries ? 'Mostrar menos' : 'Mostrar todo o histórico' }}
+          </button>
+        }
+      </section>
+    }
+  </details>
+
+  @if (undoMessage) {
+    <div class="undo-bar" role="status">
+      <span>↩️ {{ undoMessage }}</span>
+      <button type="button" (click)="undoLastDelete()">Desfazer</button>
+    </div>
+  }
+
+  <div class="main-layout">
+    <div class="agenda-column">
+  <section class="agenda-panel panel">
+    <div class="agenda-header">
+      <div class="agenda-title-wrap">
+        <button class="agenda-day-nav" type="button" (click)="changeAgendaDay(-1)" aria-label="Dia anterior">‹</button>
+        <div class="agenda-calendar">
+          <span>{{ formatMonthShort(data.date) }}</span>
+          <strong>{{ formatDayNumber(data.date) }}</strong>
+        </div>
+        <div class="agenda-day-info">
+          <div class="eyebrow">{{ isAgendaToday() ? 'AGENDA DE HOJE' : 'AGENDA DO DIA' }}</div>
+          <h1>{{ formatDateHeader(data.date) }}</h1>
+          <p>Organize seu dia, um compromisso de cada vez.</p>
+        </div>
+        <button class="agenda-day-nav" type="button" (click)="changeAgendaDay(1)" aria-label="Próximo dia">›</button>
+      </div>
+      <button class="add-event" type="button" (click)="openNewEvent()">
+        <span>Adicionar</span>
+      </button>
+    </div>
+
+    <div class="agenda-top-cards">
+      <div class="agenda-notes">
+        <div class="agenda-note priorities-note">
+          <span class="note-label">♡ PRIORIDADES ♡</span>
+          <div class="priority-lines">
+            @for (p of data.priorities.slice(0, 3); track p.id) {
+              <div class="priority-item" [class.completed]="p.completed">
+                <span>{{ p.title }}</span>
+                <button type="button" class="priority-delete" (click)="deletePriority(p)" aria-label="Excluir prioridade">×</button>
+              </div>
+            }
+            @for (item of redActivitiesOfTheDay(); track item.id) {
+              <button type="button" class="red-priority-line" (click)="item.eventId && openBoardItem(item)">
+                <span class="red-priority-dot"></span>
+                <span>{{ item.title }}</span>
+              </button>
+            }
+            @if (data.priorities.length === 0 && redActivitiesOfTheDay().length === 0) {
+              <span>Defina até 3 prioridades para hoje.</span>
+            }
+            @if (data.priorities.length < 3) {
+              <div class="priority-add">
+                <input [(ngModel)]="newPriorityTitle" maxlength="80" placeholder="Nova prioridade..." (keyup.enter)="addPriority()">
+                <button type="button" (click)="addPriority()" [disabled]="!newPriorityTitle.trim() || savingPriority">{{ savingPriority ? 'Salvando...' : 'Adicionar' }}</button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="recurring-agenda">
+        <button type="button" class="recurring-agenda-head" (click)="toggleRecurringMagnets()" aria-label="Abrir recorrentes">
+          <span class="note-label">🧲 RECORRENTES</span>
+          <mat-icon>{{ showRecurringMagnets ? 'expand_less' : 'chevron_right' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    @if (showRecurringMagnets) {
+      <section class="recurring-box daily-recurring-box">
+        <div class="recurring-head">
+          <div>
+            <span class="kicker">RECORRENTES</span>
+            <h2>Coisas que você faz com frequência</h2>
+            <p>Escolha uma atividade para adicionar ao dia.</p>
+          </div>
+          <button type="button" class="add-recurring-button" (click)="openNewRecurringMagnet()">＋ Adicionar recorrente</button>
+        </div>
+
+        <div class="recurring-list">
+          @for (preset of recurringMagnets; track preset.id) {
+            <article
+              class="recurring-magnet"
+              [class.magnet-selected]="selectedRecurringId === preset.id"
+              (click)="selectRecurringForPlacement(preset, $event)"
+              draggable="true"
+              (dragstart)="dragRecurring(preset, $event)"
+              (dragend)="endBoardDrag()"
+            >
+              <span>{{ preset.icon }}</span>
+              <div>
+                <strong>{{ preset.title }}</strong>
+                <small>{{ preset.description }}</small>
+              </div>
+              <span>↗</span>
+            </article>
+          }
+        </div>
+        @if (recurringMagnetsError) {
+          <p class="recurring-error" role="alert">{{ recurringMagnetsError }}</p>
+        }
+      </section>
+    }
+
+    <div class="agenda-rule"></div>
+
+    <div class="timeline">
+      @for (hour of agendaHours; track hour) {
+        <div class="time-row" [class.has-event]="hasEventsAtHour(hour)">
+          <div class="time-label">{{ formatHour(hour) }}:00</div>
+          <div class="time-line"
+               [class.drag-over]="draggedRecurringId"
+               (dragover)="allowAgendaDrop($event)"
+               (drop)="dropAgenda(hour, $event)">
+            <button class="add-slot" type="button" (click)="openNewEvent(hour)" aria-label="Adicionar compromisso neste horário">
+              <mat-icon>add</mat-icon>
+            </button>
+            <div class="event-list">
+              @for (item of eventsAtHour(hour); track item.id) {
+                <button
+                  class="agenda-event"
+                  [style.margin-top.px]="eventMinuteOffset(item)"
+                  type="button"
+                  draggable="true"
+                  (dragstart)="dragAgendaEvent(item, $event)"
+                  (dragend)="endBoardDrag()"
+                  [class.agenda-event-urgent]="getUrgency('event-' + item.id) === 'no-delay'"
+                  [class.agenda-event-attention]="getUrgency('event-' + item.id) === 'attention'"
+                  (click)="openEvent(item)"
+                >
+                  <span
+                    class="urgency-dot"
+                    [class.urgency-good]="getUrgency('event-' + item.id) === 'good'"
+                    [class.urgency-attention]="getUrgency('event-' + item.id) === 'attention'"
+                    [class.urgency-no-delay]="getUrgency('event-' + item.id) === 'no-delay'"
+                    [attr.title]="urgencyLabel(getUrgency('event-' + item.id))"
+                  ></span>
+                  <span class="event-icon">{{ item.icon || '📌' }}</span>
+                  <span class="event-copy">
+                    <strong>{{ item.title }}</strong>
+                    @if (item.description) {
+                      <small>{{ item.description }}</small>
+                    }
+                  </span>
+                  <span class="event-time">
+                    {{ formatTime(item.startTime) }}{{ item.endTime ? ' · ' + formatTime(item.endTime) : '' }}
+                  </span>
+                  <mat-icon>chevron_right</mat-icon>
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+    </div>
+
+  <div class="dashboard-grid">
+    <div class="column middle">
+      @if (screenPreferences.medications) {
+      <article class="panel">
+        <div class="panel-title"><h2>💊 Medicamentos</h2><a>Ver todos</a></div>
+        @if (data.medications.length > 0) {
+          @for (m of data.medications; track m.id) {
+            <button class="med-row" (click)="toggleMedication(m)">
+              <strong>{{ formatTime(m.time) }}</strong>
+              <span>{{ m.name }}</span>
+              <span class="check" [class.taken]="m.taken">{{ m.taken ? '✓' : '□' }}</span>
+              <small>{{ m.taken ? 'Tomei' : 'Tomar' }}</small>
+            </button>
+          }
+        } @else {
+          <div class="empty">Nenhum medicamento cadastrado.</div>
+        }
+      </article>
+      }
+    </div>
+
+    <div class="column right">
+      
+      @if (screenPreferences.habits) {
+      <article class="panel habits">
+        <div class="panel-title">
+          <div class="habit-title">
+            <span class="habit-title-icon"><mat-icon>check_circle</mat-icon></span>
+            <div><span class="habit-kicker">ROTINA</span><h2>Hábitos</h2></div>
+          </div>
+          <a routerLink="/habits">Ver todos</a>
+        </div>
+        <div class="habit-progress">
+          <span>{{ completedHabits() }} de {{ data.habits.length }} concluídos hoje</span>
+          <div><i [style.width.%]="data.habits.length ? (completedHabits() / data.habits.length) * 100 : 0"></i></div>
+        </div>
+        <div class="habit-tracker-shell">
+          <div class="habit-labels">
+            <div class="habit-name-head">HÁBITO</div>
+            @if (data.habits.length > 0) {
+              @for (h of data.habits; track h.id; let i = $index) {
+                <div class="habit-tracker-name">
+                  <span class="habit-mini-dot" [style.--habit-color]="habitColor(i)"></span>
+                  <button type="button" (click)="toggleHabit(h)">{{ h.name }}</button>
+                </div>
+              }
+            } @else {
+              <div class="empty">Nenhum hábito cadastrado.</div>
+            }
+          </div>
+
+          <div class="habit-tracker-scroll" #habitTrackerScroll>
+            <div class="habit-days" [style.--habit-days]="habitMonthDays.length">
+              @for (day of habitMonthDays; track day.date; let dayIndex = $index) {
+                @if (day.isToday) {
+                  <div
+                    class="habit-today-highlight"
+                    [style.--today-index]="dayIndex"
+                    aria-hidden="true"
+                  ></div>
+                }
+                <div class="habit-date" [class.today]="day.isToday">{{ day.day }}</div>
+              }
+
+              @for (h of data.habits; track h.id; let i = $index) {
+                @for (day of habitMonthDays; track day.date) {
+                  <button
+                    type="button"
+                    class="habit-dot"
+                    [class.completed]="habitCompleted(h.id, day.date)"
+                    [class.today]="day.isToday"
+                    [class.future]="isFutureHabitDate(day.date)"
+                    [style.--habit-color]="habitColor(i)"
+                    [attr.title]="isFutureHabitDate(day.date) ? 'Não é possível marcar hábitos em dias futuros' : h.name + ' — dia ' + day.day + (day.isToday ? ' — hoje' : '')"
+                    [attr.aria-label]="isFutureHabitDate(day.date) ? 'Dia futuro. Não é possível marcar este hábito.' : h.name + ' — dia ' + day.day"
+                    [disabled]="isFutureHabitDate(day.date)"
+                    (click)="toggleHabitDay(h, day.date)"
+                  >
+                    @if (habitCompleted(h.id, day.date)) {
+                      <mat-icon>check</mat-icon>
+                    }
+                  </button>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </article>
+      }
+    </div>
+  </div>
+  </div>
+
+  @if (screenPreferences.weeklyPlanner) {
+    <section class="home-weekly-planner">
+      <app-weekly-planner></app-weekly-planner>
+    </section>
+  }
+
+  </div>
+}
+
+@if (showScreenPreferences) {
+  <div class="modal-backdrop" (click)="closeScreenPreferences()">
+    <section class="screen-preferences-modal" role="dialog" aria-modal="true" aria-labelledby="screen-preferences-title" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">MINHA TELA INICIAL</span>
+          <h2 id="screen-preferences-title">Escolha o que você quer ver</h2>
+        </div>
+        <button class="modal-close" type="button" (click)="closeScreenPreferences()" aria-label="Fechar"><mat-icon>close</mat-icon></button>
+      </div>
+
+      <div class="screen-preferences-list">
+        <div class="screen-order">
+          <div class="screen-order-title">
+            <span class="preference-icon">↕️</span>
+            <span><strong>O que você quer ver primeiro?</strong><small>Escolha entre a agenda diária e o planner semanal.</small></span>
+          </div>
+          <div class="order-options">
+            <label class="order-option" [class.selected]="screenPreferences.homeOrder === 'board'">
+              <input type="radio" name="homeOrder" value="board" [(ngModel)]="screenPreferences.homeOrder" (change)="saveScreenPreferences()">
+              <span class="order-icon">🧲</span>
+              <span><strong>Planner semanal primeiro</strong><small>Comece pelo planejamento da sua semana.</small></span>
+            </label>
+            <label class="order-option" [class.selected]="screenPreferences.homeOrder === 'weekly'">
+              <input type="radio" name="homeOrder" value="weekly" [(ngModel)]="screenPreferences.homeOrder" (change)="saveScreenPreferences()">
+              <span class="order-icon">📅</span>
+              <span><strong>Agenda diária primeiro</strong><small>Comece pelo que precisa fazer hoje.</small></span>
+            </label>
+          </div>
+        </div>
+        <label class="screen-preference">
+          <input type="checkbox" [(ngModel)]="screenPreferences.medications">
+          <span class="preference-icon">💊</span>
+          <span><strong>Medicamentos</strong><small>Horários e registros dos medicamentos.</small></span>
+        </label>
+        <label class="screen-preference">
+          <input type="checkbox" [(ngModel)]="screenPreferences.habits">
+          <span class="preference-icon">🌱</span>
+          <span><strong>Hábitos</strong><small>Acompanhe seus hábitos e o progresso do mês.</small></span>
+        </label>
+        <label class="screen-preference">
+          <input type="checkbox" [(ngModel)]="screenPreferences.weeklyPlanner">
+          <span class="preference-icon">🗓️</span>
+          <span><strong>Planner semanal</strong><small>Mostra o planejamento da semana na tela inicial.</small></span>
+        </label>
+      </div>
+
+      <div class="screen-preferences-footer">
+        <span>Você pode mudar isso quando quiser.</span>
+        <button type="button" class="save-event" (click)="closeScreenPreferences()">Salvar</button>
+      </div>
+    </section>
+  </div>
+}
+
+@if (showEventModal) {
+  <div class="modal-backdrop" (click)="closeEventModal()">
+    <section class="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-title" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">{{ editingEvent ? 'EDITAR COMPROMISSO' : creatingRecurringMagnet ? 'NOVO ÍMÃ RECORRENTE' : 'NOVO COMPROMISSO' }}</span>
+          <h2 id="event-title">{{ editingEvent ? 'Atualize sua agenda' : creatingRecurringMagnet ? 'Criar ímã para reutilizar' : 'Planeje este momento' }}</h2>
+          @if (creatingRecurringMagnet) {
+            <p class="recurring-template-hint">Ele ficará salvo na sua conta para você colocar nos dias que quiser.</p>
+          }
+        </div>
+        <button class="modal-close" type="button" (click)="closeEventModal()" aria-label="Fechar"><mat-icon>close</mat-icon></button>
+      </div>
+
+      <div class="event-form">
+        <label class="field full"><span>Título</span><input [(ngModel)]="eventForm.title" maxlength="120" placeholder="Ex.: Estudar para a prova" autofocus></label>
+        @if (!creatingRecurringMagnet) {
+          <label class="field full">
+            <span>🔁 Repetir compromisso</span>
+            <select [(ngModel)]="eventForm.repeat">
+              <option value="none">Não repetir</option>
+              <option value="daily">Todos os dias</option>
+              <option value="weekly">Toda semana</option>
+              <option value="monthly">Todo mês</option>
+            </select>
+          </label>
+          @if (eventForm.repeat !== 'none') {
+            <label class="field"><span>Repetir até</span><input type="date" [(ngModel)]="eventForm.repeatUntil"></label>
+          }
+        }
+        <label class="field full"><span>Descrição</span><textarea [(ngModel)]="eventForm.description" rows="3" maxlength="500" placeholder="O que você precisa fazer nesse horário?"></textarea></label>
+        @if (!creatingRecurringMagnet) {
+          <label class="field"><span>Dia</span><input type="date" [(ngModel)]="eventForm.eventDate"></label>
+        }
+        <label class="field"><span>Horário de início (opcional)</span><input type="time" [(ngModel)]="eventForm.startTime"></label>
+        <label class="field"><span>Horário de fim (opcional)</span><input type="time" [(ngModel)]="eventForm.endTime"></label>
+        <label class="field"><span>Importância do compromisso</span><select [(ngModel)]="eventForm.urgency"><option value="good">🟢 Flexível</option><option value="attention">🟡 Importante</option><option value="no-delay">🔴 Essencial, não pode faltar</option></select></label>
+        <label class="field"><span>Ícone</span><select [(ngModel)]="eventForm.icon"><option value="📌">📌 Geral</option><option value="🧹">🧹 Limpeza</option><option value="📚">📚 Estudos</option><option value="💼">💼 Trabalho</option><option value="🏃">🏃 Exercício</option><option value="❤️">❤️ Pessoal</option><option value="🏥">🏥 Saúde</option><option value="☕">☕ Pausa</option></select></label>
+        @if (recurringMagnetsError) {
+          <small class="recurring-error" role="alert">{{ recurringMagnetsError }}</small>
+        }
+      </div>
+
+      <div class="modal-footer">
+        @if (editingEvent) {
+          <button class="delete-event" type="button" (click)="deleteEvent()" [disabled]="savingEvent">
+            <mat-icon>delete_outline</mat-icon>Excluir
+          </button>
+        }
+        <div class="footer-actions"><button class="cancel" type="button" (click)="closeEventModal()" [disabled]="savingEvent">Cancelar</button><button class="save-event" type="button" (click)="saveEvent()" [disabled]="savingEvent || !eventForm.title.trim() || (!creatingRecurringMagnet && !eventForm.eventDate)"><mat-icon>{{ savingEvent ? 'hourglass_top' : 'check' }}</mat-icon>{{ savingEvent ? 'Salvando...' : creatingRecurringMagnet ? 'Salvar ímã recorrente' : 'Salvar compromisso' }}</button></div>
+      </div>
+    </section>
+  </div>
+}

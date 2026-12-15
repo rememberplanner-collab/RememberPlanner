@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5798bd"/>
+      <stop offset="1" stop-color="#4f9f83"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="220" rx="36" fill="#f1fbfd"/>
+  <text x="360" y="102" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="72" font-weight="800" letter-spacing="-3">
+    <tspan fill="#5798bd">Ré</tspan><tspan fill="#f1c64e">•</tspan><tspan fill="#4f9f83">Member</tspan>
+  </text>
+  <path d="M258 138c-20 8-31 27-23 43 9 18 34 20 51 5 14-12 18-30 8-43-8-10-20-11-36-5Z" fill="#8bc3d3" opacity=".7"/>
+  <path d="M462 131c31-8 55 7 61 27 7 23-10 42-35 45-27 4-48-12-48-35 0-17 7-31 22-37Z" fill="#5f9f86" opacity=".7"/>
+  <circle cx="246" cy="151" r="5" fill="#f1c64e"/>
+  <circle cx="486" cy="153" r="5" fill="#f1c64e"/>
+</svg>

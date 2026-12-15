@@ -1,0 +1,133 @@
+<div class="weekly-page">
+  <header class="weekly-heading">
+    <div>
+      <span class="kicker">PLANEJAMENTO</span>
+      <h1>Minha semana</h1>
+      <p>Organize sua semana visualmente. Arraste os ímãs ou clique em um ímã e depois no dia.</p>
+    </div>
+    <div class="week-actions">
+      <button type="button" (click)="changeWeek(-7)" aria-label="Dias anteriores">‹</button>
+      <span>{{ weekLabel() }}</span>
+      <button type="button" (click)="changeWeek(7)" aria-label="Próximos dias">›</button>
+    </div>
+  </header>
+
+  @if (refreshError) { <div class="state error" role="status">{{ refreshError }}</div> }
+
+  @if (loading) { <div class="state">Carregando sua semana...</div> }
+  @else if (error) { <div class="state error">{{ error }}</div> }
+  @else {
+    @if (undoDeleteEventId) {
+      <div class="undo-bar">
+        <span>🗑️ Compromisso excluído.</span>
+        <button type="button" (click)="undoDelete()">Desfazer</button>
+      </div>
+    }
+
+    <section class="weekly-board">
+      @if (selectedBoardId || selectedRecurringId) {
+        <div class="placement-bar">
+          <span>🧲 Ímã selecionado — clique no dia onde ele deve ficar.</span>
+          <button type="button" (click)="cancelMagnetPlacement()">Cancelar</button>
+        </div>
+      }
+
+      <label class="week-scroll-control">
+        <span>Deslize para ver os outros dias</span>
+        <input #weekScrollRange type="range" min="0" max="0" value="0"
+          aria-label="Navegar pelos dias da semana" (input)="seekWeekScroll($event)">
+      </label>
+      <div #weekBoard class="week-board" (scroll)="syncWeekScroll($event)">
+        @for (day of weekDays; track day.date) {
+          <section class="day-column" [class.today-column]="day.isToday"
+            (click)="placeSelectedMagnet(day.date, $event)"
+            (dragover)="allowBoardDrop($event)" (drop)="dropBoard(day.date, $event)">
+            <button class="day-header" type="button">
+              <span>{{ day.shortName }}</span><strong>{{ day.number }}</strong>
+              @if (day.isToday) { <em>Hoje</em> }
+            </button>
+
+            <div class="day-magnets">
+              @for (item of boardItemsFor(day.date); track item.id) {
+                <article class="magnet-card" draggable="true"
+                  [class.magnet-selected]="selectedBoardId === item.id"
+                  (click)="selectMagnetForPlacement(item, $event)"
+                  (dragstart)="dragBoard(item, $event)" (dragend)="endBoardDrag()">
+                  <span class="magnet-pin">{{ item.icon }}</span>
+                  <span class="urgency-dot" [class.urgency-good]="item.urgency === 'good'" [class.urgency-attention]="item.urgency === 'attention'" [class.urgency-no-delay]="item.urgency === 'no-delay'"></span>
+                  <div><strong>{{ item.title }}</strong><small>{{ item.time ? item.time + ' · ' : '' }}{{ item.kind }}</small></div>
+                </article>
+              } @empty { <div class="day-empty">Arraste aqui<br><span>ou use +</span></div> }
+            </div>
+            <button class="day-add" type="button" (click)="openNewMagnet(day.date)" aria-label="Adicionar ímã">+</button>
+          </section>
+        }
+      </div>
+
+      <div class="board-tools-row">
+        <button type="button" class="board-tool" (click)="openNewMagnet()"><span>＋</span><b>ADD ÍMÃ</b><small>Criar novo</small></button>
+        <section class="board-tool trash" [class.trash-active]="trashActive" (dragover)="allowTrashDrop($event)" (dragleave)="leaveTrashDrop()" (drop)="dropInTrash($event)">
+          <span>🗑️</span><b>LIXO</b><small>Solte aqui para excluir</small>
+        </section>
+        <button type="button" class="board-tool" [class.active]="showRecurringMagnets" (click)="showRecurringMagnets=!showRecurringMagnets">
+          <span>🔄</span><b>ÍMÃS RECORRENTES</b><small>{{ showRecurringMagnets ? 'Fechar lista' : 'Abrir lista' }}</small>
+        </button>
+      </div>
+
+      @if (showRecurringMagnets) {
+        <section class="recurring-box">
+          <div class="recurring-head">
+            <div><span class="kicker">ÍMÃS RECORRENTES</span><h2>Coisas que você faz com frequência</h2><p>Escolha um ímã e depois clique no dia, ou arraste.</p></div>
+            <button type="button" (click)="openNewRecurringMagnet()">+ Criar ímã</button>
+          </div>
+          <div class="recurring-list">
+            @for (item of recurringMagnets; track item.id) {
+              <article class="recurring-magnet" [class.magnet-selected]="selectedRecurringId === item.id"
+                (click)="selectRecurringForPlacement(item, $event)"
+                draggable="true" (dragstart)="dragRecurring(item, $event)" (dragend)="endBoardDrag()">
+                <span>{{ item.icon }}</span><div><strong>{{ item.title }}</strong><small>{{ item.description }}</small></div><span>↗</span>
+              </article>
+            }
+          </div>
+          @if (recurringMagnetsError) {
+            <p class="recurring-error" role="alert">{{ recurringMagnetsError }}</p>
+          }
+        </section>
+      }
+    </section>
+  }
+</div>
+
+@if (showEventModal) {
+  <div class="modal-backdrop" (click)="closeEventModal()">
+    <section class="event-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <div class="modal-head"><div><span class="kicker">{{ editingEvent ? 'EDITAR ÍMÃ' : creatingRecurringMagnet ? 'NOVO ÍMÃ RECORRENTE' : 'NOVO ÍMÃ' }}</span><h2>{{ editingEvent ? 'Atualize seu planejamento' : creatingRecurringMagnet ? 'Criar ímã para reutilizar' : 'Planeje este momento' }}</h2>@if (creatingRecurringMagnet) { <p class="recurring-template-hint">Ele ficará salvo na sua conta para você colocar nos dias que quiser.</p> }</div><button type="button" (click)="closeEventModal()">×</button></div>
+      <div class="event-form">
+        <label><span>Título</span><input [(ngModel)]="eventForm.title" maxlength="120" placeholder="Ex.: Estudar para a prova"></label>
+        <label><span>Descrição</span><textarea [(ngModel)]="eventForm.description" rows="3"></textarea></label>
+        @if (!creatingRecurringMagnet) {
+          <label><span>🔁 Repetir</span><select [(ngModel)]="eventForm.repeat"><option value="none">Não repetir</option><option value="daily">Todos os dias</option><option value="weekly">Toda semana</option><option value="monthly">Todo mês</option></select></label>
+          @if (eventForm.repeat !== 'none') { <label><span>Repetir até</span><input type="date" [(ngModel)]="eventForm.repeatUntil"></label> }
+          <label><span>Dia</span><input type="date" [(ngModel)]="eventForm.eventDate"></label>
+        }
+        <label><span>Início</span><input type="time" [(ngModel)]="eventForm.startTime"></label>
+        <label><span>Fim</span><input type="time" [(ngModel)]="eventForm.endTime"></label>
+        <label><span>Importância do compromisso</span><select [(ngModel)]="eventForm.urgency"><option value="good">🟢 Flexível</option><option value="attention">🟡 Importante</option><option value="no-delay">🔴 Essencial, não pode faltar</option></select></label>
+        <label><span>Ícone</span><select [(ngModel)]="eventForm.icon">
+  <option value="📌">📌 Geral</option>
+  <option value="🧹">🧹 Limpeza</option>
+  <option value="📚">📚 Estudos</option>
+  <option value="💼">💼 Trabalho</option>
+  <option value="🏃">🏃 Exercício</option>
+  <option value="❤️">❤️ Pessoal</option>
+  <option value="🏥">🏥 Saúde</option>
+  <option value="☕">☕ Pausa</option>
+</select></label>
+        @if (recurringMagnetsError) {
+          <small class="recurring-error" role="alert">{{ recurringMagnetsError }}</small>
+        }
+      </div>
+      <div class="modal-footer"><button type="button" (click)="closeEventModal()">Cancelar</button><button type="button" (click)="saveEvent()" [disabled]="savingEvent || !eventForm.title.trim() || (!creatingRecurringMagnet && !eventForm.eventDate)">{{ savingEvent ? 'Salvando...' : creatingRecurringMagnet ? 'Salvar ímã recorrente' : 'Salvar' }}</button></div>
+    </section>
+  </div>
+}

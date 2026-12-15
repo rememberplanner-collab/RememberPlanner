@@ -1,0 +1,1318 @@
+.weekly-page{width:min(100%,1450px);max-width:1450px;margin:0 auto;padding:6px 0 32px;box-sizing:border-box}.weekly-heading{position:relative;display:flex;align-items:center;justify-content:center;min-height:74px;margin-bottom:18px;text-align:center}.weekly-heading>div:first-child{width:100%;display:flex;flex-direction:column;align-items:center}.weekly-heading h1{margin:5px 0;font-size:32px;letter-spacing:-.035em;color:#26352e}.weekly-heading p{margin:0;color:#78847f;font-size:13px}.week-actions{position:absolute;right:0;bottom:2px;display:flex;align-items:center;gap:10px}.kicker{font-size:10px;letter-spacing:.12em;font-weight:800;color:#4c9a77} .week-actions button{width:36px;height:36px;border:1px solid #dce6e1;border-radius:10px;background:#fff;font-size:24px;cursor:pointer}.week-actions span{min-width:190px;text-align:center;font-size:12px;font-weight:700;color:#52625b}.weekly-board{background:#fff;border:1px solid #e4ece8;border-radius:20px;padding:14px;box-shadow:0 10px 28px rgba(42,65,54,.06)}.week-board{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:8px;overflow-x:auto}.day-column{min-height:285px;background:#f8faf9;border:1px solid #e3ebe7;border-radius:14px;padding:7px;position:relative;cursor:copy}.day-column:hover{border-color:#8ac3a6}.today-column{background:#f1f8f4;border-color:#76b693}.day-header{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:7px;padding:4px 4px 8px;cursor:pointer}.day-header span{font-size:10px;font-weight:800;color:#60716a}.day-header strong{font-size:18px;color:#27372f}.day-header em{font-style:normal;font-size:9px;padding:3px 6px;border-radius:999px;background:#d9eee3;color:#397355}.day-magnets{display:flex;flex-direction:column;gap:8px}.magnet-card{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:7px;background:#fff;border:1px solid #dce7e1;border-radius:10px;padding:9px;box-shadow:0 5px 12px rgba(30,50,40,.07);cursor:grab}.magnet-card:active{cursor:grabbing}.magnet-card strong,.recurring-magnet strong{display:block;font-size:11px;color:#314139}.magnet-card small,.recurring-magnet small{display:block;font-size:9px;color:#87938e;margin-top:2px}.magnet-pin{font-size:18px}.urgency-dot{width:8px;height:8px;border-radius:50%;background:#69b87e}.urgency-attention{background:#e2b74e}.urgency-no-delay{background:#d96861}.day-empty{text-align:center;color:#a0aba6;font-size:10px;padding:32px 4px}.day-empty span{color:#62a481}.day-add{position:absolute;right:8px;bottom:8px;width:26px;height:26px;border:1px dashed #a7b8b0;border-radius:8px;background:#fff;color:#4f8f6f;font-size:18px;cursor:pointer}.board-tools-row{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:10px;margin-top:12px}.board-tool{min-height:58px;border:1px solid #e0e9e4;border-radius:12px;background:#f8faf9;padding:9px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:center;text-align:left;cursor:pointer}.board-tool span{grid-row:1 / span 2;font-size:21px}.board-tool b{font-size:10px;color:#405149}.board-tool small{font-size:9px;color:#8a9791}.trash{cursor:default}.trash-active{background:#fff1ef;border-color:#e59b91}.recurring-box{margin-top:12px;padding:16px;border:1px solid #e0e9e4;border-radius:16px;background:#fbfcfb}.recurring-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.recurring-head h2{margin:4px 0;font-size:18px;color:#2d3d35}.recurring-head p{margin:0;color:#7d8984;font-size:11px}.recurring-head button{border:0;border-radius:10px;background:#4c9a77;color:#fff;padding:9px 12px;cursor:pointer}.recurring-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.recurring-magnet{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;min-width:180px;padding:9px 11px;border:1px solid #dde8e2;border-radius:11px;background:#fff;cursor:grab}.recurring-magnet>span:first-child{font-size:19px}.magnet-selected{outline:2px solid #63ad83;box-shadow:0 8px 20px rgba(50,120,80,.18);transform:translateY(-1px)}.placement-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding:10px 13px;border:1px solid #8bc8aa;border-radius:11px;background:#eaf7f0;color:#315b48;font-size:12px;font-weight:700}.placement-bar button{border:0;border-radius:999px;padding:6px 10px;background:#d7eadf;color:#315b48;cursor:pointer}.state{padding:30px;text-align:center;color:#718078}.state.error{color:#a24b45;background:#fff3f1;border-radius:12px}@media(max-width:900px){.weekly-heading{padding-bottom:48px}.week-actions{right:50%;transform:translateX(50%);bottom:0}.week-board{grid-template-columns:repeat(7,minmax(155px,1fr))}.weekly-heading{align-items:flex-start;flex-direction:column}.board-tools-row{grid-template-columns:1fr}.recurring-head{flex-direction:column}}@media(max-width:600px){.weekly-page{padding:4px 0 30px}.weekly-board{padding:10px}.week-actions{width:100%;justify-content:space-between}.week-actions span{min-width:0}.day-column{min-height:330px}}
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,30,25,.45);display:grid;place-items:center;padding:20px;z-index:1000}.event-modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.2)}.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.modal-head h2{margin:5px 0 0;color:#26352e}.modal-head>button{border:0;background:#eef2ef;border-radius:9px;width:32px;height:32px;font-size:20px;cursor:pointer}.event-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.event-form label{display:flex;flex-direction:column;gap:5px}.event-form label:nth-child(1),.event-form label:nth-child(2){grid-column:1/-1}.event-form span{font-size:10px;font-weight:800;color:#5d6c65}.event-form input,.event-form textarea,.event-form select{border:1px solid #dbe5df;border-radius:9px;padding:9px;font:inherit}.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.modal-footer button{border:0;border-radius:9px;padding:9px 14px;cursor:pointer}.modal-footer button:last-child{background:#4c9a77;color:#fff}
+html.dark-mode .weekly-page .weekly-heading h1,html.dark-mode .weekly-page .day-header strong,html.dark-mode .weekly-page .magnet-card strong,html.dark-mode .weekly-page .recurring-magnet strong{color:#eef4f0}html.dark-mode .weekly-page .weekly-heading p,html.dark-mode .weekly-page .magnet-card small,html.dark-mode .weekly-page .recurring-magnet small,html.dark-mode .weekly-page .week-actions span{color:#b9c5bf}html.dark-mode .weekly-board,html.dark-mode .weekly-page .day-column,html.dark-mode .weekly-page .magnet-card,html.dark-mode .weekly-page .recurring-magnet,html.dark-mode .weekly-page .board-tool,html.dark-mode .weekly-page .recurring-box,html.dark-mode .weekly-page .week-actions button,html.dark-mode .weekly-page .event-modal{background:#252b29;border-color:#3d4843}html.dark-mode .weekly-page .day-column{background:#202623}.dark-mode .placement-bar{background:#30443a;color:#d9eee2;border-color:#527c67}
+
+:host-context(.dark-mode) .week-scroll-control {
+  border-color: #46564e;
+  background: #303936;
+  color: #c1d9cb;
+}
+
+:host-context(.dark-mode) .week-scroll-control input::-webkit-slider-runnable-track,
+:host-context(.dark-mode) .week-scroll-control input::-moz-range-track {
+  background: #52635a;
+}
+
+
+.undo-bar {
+  width: 100%;
+  min-height: 42px;
+  margin: 10px 0 12px;
+  padding: 0 10px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  border: 1px solid #d9ebe2;
+  border-radius: 10px;
+  background: #f7fbf9;
+  color: #52635c;
+  font-size: 11px;
+}
+.undo-bar button {
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 12px;
+  background: #3f9c73;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.undo-bar button:hover {
+  background: #348862;
+}
+
+
+/* Dark mode — Planner Semanal em cinza suave */
+:host-context(.dark-mode) .weekly-board {
+  background: #4b504e;
+  border-color: #606663;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+:host-context(.dark-mode) .day-column {
+  background: #555a58;
+  border-color: #6a716d;
+}
+
+:host-context(.dark-mode) .today-column {
+  background: #5b625f;
+  border-color: #76b693;
+}
+
+:host-context(.dark-mode) .day-header span,
+:host-context(.dark-mode) .day-header strong {
+  color: #f0f3f1;
+}
+
+:host-context(.dark-mode) .magnet-card {
+  background: #626764;
+  border-color: #777d79;
+  box-shadow: 0 5px 12px rgba(0,0,0,.16);
+}
+
+:host-context(.dark-mode) .magnet-card strong,
+:host-context(.dark-mode) .recurring-magnet strong {
+  color: #f3f5f4;
+}
+
+:host-context(.dark-mode) .magnet-card small,
+:host-context(.dark-mode) .recurring-magnet small,
+:host-context(.dark-mode) .day-empty {
+  color: #d0d6d3;
+}
+
+
+/* Ferramentas do planner — compactas, modernas e bem separadas */
+.board-tools-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.board-tool {
+  width: 170px;
+  min-width: 170px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 7px 11px;
+  border: 1px solid #dce7e1;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(35, 61, 49, .06);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.board-tool:hover:not(.trash) {
+  transform: translateY(-1px);
+  border-color: #9bcbb3;
+  box-shadow: 0 7px 16px rgba(35, 61, 49, .10);
+}
+
+.board-tool span {
+  font-size: 17px;
+}
+
+.board-tool b {
+  font-size: 9px;
+  letter-spacing: .02em;
+}
+
+.board-tool small {
+  font-size: 8px;
+  margin-top: 1px;
+}
+
+/* A lixeira fica isolada, sem parecer parte dos outros botões */
+.board-tools-row .trash {
+  width: 145px;
+  min-width: 145px;
+  margin-left: 28px;
+  background: #fbfaf9;
+  border-color: #e4dfdc;
+}
+
+.board-tools-row .trash:hover {
+  transform: none;
+}
+
+.board-tools-row .trash-active {
+  background: #fff5f3;
+  border-color: #df9b91;
+  box-shadow: 0 5px 14px rgba(180, 83, 70, .08);
+}
+
+@media (max-width: 900px) {
+  .board-tools-row {
+    flex-wrap: wrap;
+  }
+
+  .board-tools-row .trash {
+    margin-left: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .board-tools-row {
+    gap: 8px;
+  }
+
+  .board-tool,
+  .board-tools-row .trash {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+}
+
+/* Noite */
+:host-context(.dark-mode) .board-tool {
+  background: #303734;
+  border-color: #46514c;
+  box-shadow: 0 5px 14px rgba(0,0,0,.12);
+}
+
+:host-context(.dark-mode) .board-tool:hover:not(.trash) {
+  background: #35403b;
+  border-color: #61977d;
+}
+
+:host-context(.dark-mode) .board-tool b {
+  color: #e7efeb;
+}
+
+:host-context(.dark-mode) .board-tool small {
+  color: #9eaba5;
+}
+
+:host-context(.dark-mode) .board-tools-row .trash {
+  background: #292e2c;
+  border-color: #454c49;
+}
+
+:host-context(.dark-mode) .board-tools-row .trash-active {
+  background: #3b2d2d;
+  border-color: #82504d;
+}
+
+
+/* Lixeira no canto direito da barra de ferramentas */
+.board-tools-row {
+  position: relative;
+  padding-right: 165px;
+}
+.board-tools-row .trash {
+  position: absolute;
+  right: 0;
+  top: 0;
+  margin-left: 0;
+  width: 145px;
+  min-width: 145px;
+}
+@media (max-width: 600px) {
+  .board-tools-row {
+    padding-right: 0;
+  }
+  .board-tools-row .trash {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+  }
+}
+
+
+/* Ferramentas inferiores — visual moderno e compacto */
+.board-tools-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 158px;
+  margin-top: 12px;
+}
+
+.board-tool {
+  width: 155px;
+  min-width: 155px;
+  min-height: 46px;
+  padding: 7px 10px;
+  border: 1px solid #d9e5df;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(30,55,44,.05);
+}
+
+.board-tool span {
+  font-size: 15px;
+}
+
+.board-tool b {
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+
+.board-tool small {
+  font-size: 8px;
+  color: #87938e;
+}
+
+.board-tools-row .trash {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 125px;
+  min-width: 125px;
+  min-height: 46px;
+  margin: 0;
+  border-radius: 12px;
+  background: #fbfaf9;
+  border-color: #e1dcd9;
+  box-shadow: 0 3px 10px rgba(60,45,40,.05);
+}
+
+.board-tools-row .trash span {
+  font-size: 15px;
+}
+
+.board-tool:hover:not(.trash) {
+  transform: translateY(-1px);
+  border-color: #a6ccb8;
+  box-shadow: 0 7px 16px rgba(30,80,57,.09);
+}
+
+.board-tools-row .trash:hover {
+  transform: translateY(-1px);
+  border-color: #d7a7a0;
+}
+
+@media (max-width: 600px) {
+  .board-tools-row {
+    padding-right: 0;
+    flex-wrap: wrap;
+  }
+
+  .board-tool,
+  .board-tools-row .trash {
+    width: 100%;
+    min-width: 0;
+    position: static;
+  }
+}
+
+/* Modo Noite */
+:host-context(.dark-mode) .board-tool {
+  background: #2c3431;
+  border-color: #46534d;
+  box-shadow: 0 4px 12px rgba(0,0,0,.13);
+}
+
+:host-context(.dark-mode) .board-tools-row .trash {
+  background: #282e2c;
+  border-color: #474e4b;
+}
+
+
+/* Navegação semanal — o dia de hoje fica sempre centralizado */
+.week-scroll-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 4px 12px;
+  padding: 5px 10px;
+  border: 1px solid #dce9e2;
+  border-radius: 10px;
+  background: #f5faf7;
+  color: #547363;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.week-scroll-control input {
+  flex: 1;
+  min-width: 70px;
+  height: 24px;
+  margin: 0;
+  accent-color: #4c9a77;
+  cursor: grab;
+}
+
+.week-scroll-control input:active {
+  cursor: grabbing;
+}
+
+.week-scroll-control input:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.week-scroll-control input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #d7e8de;
+}
+
+.week-scroll-control input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -6px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #4c9a77;
+  box-shadow: 0 1px 4px rgba(30, 65, 48, .25);
+  appearance: none;
+}
+
+.week-scroll-control input::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #d7e8de;
+}
+
+.week-scroll-control input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #4c9a77;
+  box-shadow: 0 1px 4px rgba(30, 65, 48, .25);
+}
+
+.week-board{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(7,200px);
+  gap:8px;
+  padding-inline:calc((100% - 200px) / 2);
+  box-sizing:border-box;
+  overflow-x:auto;
+  overflow-y:visible;
+  scrollbar-width:none;
+  scroll-behavior:auto;
+}
+.week-board::-webkit-scrollbar{display:none}
+
+@media(max-width:900px){
+  .week-board{
+    grid-template-columns:repeat(7,150px);
+    padding-inline:calc((100% - 150px) / 2);
+  }
+}
+
+/* Responsivo final — o cabeçalho não amontoa e os 7 dias mantêm leitura */
+@media (max-width: 900px) {
+  .weekly-page {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .weekly-heading {
+    min-height: 104px;
+    padding: 0 48px 58px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+
+  .weekly-heading h1 {
+    font-size: clamp(24px, 5vw, 32px);
+    white-space: nowrap;
+  }
+
+  .weekly-heading p {
+    max-width: 620px;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .week-actions {
+    right: 50%;
+    bottom: 4px;
+    transform: translateX(50%);
+    width: min(100%, 430px);
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .week-actions button {
+    flex: 0 0 34px;
+  }
+
+  .week-actions span {
+    min-width: 0;
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+
+  .weekly-board {
+    padding: 10px;
+    overflow: hidden;
+  }
+
+  .week-board {
+    grid-template-columns: repeat(7, minmax(145px, 1fr));
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+
+  .day-column {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 700px) {
+  .weekly-heading {
+    min-height: 112px;
+    padding: 0 8px 60px;
+  }
+
+  .weekly-heading h1 {
+    font-size: 26px;
+  }
+
+  .weekly-heading p {
+    font-size: 11px;
+    max-width: 340px;
+  }
+
+  .week-actions {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .week-actions span {
+    font-size: 11px;
+  }
+
+  .week-board {
+    grid-template-columns: repeat(7, minmax(150px, 1fr));
+  }
+}
+
+
+
+/* =========================================================
+   RESPONSIVIDADE FLUIDA DO PLANNER SEMANAL
+   ========================================================= */
+
+.weekly-page,
+.weekly-board,
+.week-board {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.weekly-page {
+  box-sizing: border-box;
+}
+
+.weekly-heading {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .weekly-heading h1 {
+    font-size: clamp(24px, 4vw, 34px) !important;
+  }
+
+  .weekly-heading p {
+    max-width: min(620px, 90vw) !important;
+    overflow-wrap: anywhere;
+  }
+
+  .weekly-board {
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .week-board {
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(7, minmax(135px, 1fr)) !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .day-column {
+    min-width: 135px !important;
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .weekly-heading {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .weekly-heading h1 {
+    font-size: clamp(22px, 7vw, 28px) !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .weekly-heading p {
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+
+  .week-actions {
+    max-width: 100% !important;
+  }
+
+  .week-actions span {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .weekly-board {
+    padding: 7px !important;
+  }
+
+  .week-board {
+    grid-template-columns: repeat(7, minmax(128px, 1fr)) !important;
+    gap: 7px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .day-column {
+    min-width: 128px !important;
+    min-height: 280px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .week-board {
+    grid-template-columns: repeat(7, minmax(118px, 1fr)) !important;
+  }
+
+  .day-column {
+    min-width: 118px !important;
+  }
+}
+
+/* =========================================================
+   QA — PLANNER SEMANAL E MODAL RESPONSIVOS
+   ========================================================= */
+.weekly-heading h1,
+.weekly-heading p,
+.week-actions span,
+.kicker,
+.weekly-page .day-header span,
+.weekly-page .day-header strong,
+.weekly-page .board-tool b,
+.weekly-page .board-tool small {
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+.weekly-heading p { max-width:100%; white-space:normal; }
+.weekly-page { min-width:0; overflow:hidden; }
+@media (max-width:900px) {
+  .weekly-heading h1 { font-size:clamp(24px,6vw,32px); line-height:1.15; }
+  .weekly-heading p { font-size:12px; line-height:1.4; }
+}
+@media (max-width:700px) {
+  .weekly-page { width:100%; padding-left:8px; padding-right:8px; box-sizing:border-box; }
+  .weekly-heading { min-width:0; }
+  .weekly-heading p { max-width:100%; }
+  .modal-backdrop { align-items:flex-start!important; overflow-y:auto!important; padding:10px!important; box-sizing:border-box!important; }
+  .event-modal { width:min(620px,100%)!important; max-height:calc(100dvh - 20px)!important; margin:auto 0!important; overflow-y:auto!important; box-sizing:border-box!important; }
+  .event-form { grid-template-columns:1fr!important; }
+  .event-form label:nth-child(1), .event-form label:nth-child(2) { grid-column:1!important; }
+}
+
+/* FINAL — cabeçalho semanal */
+@media (max-width:1100px){
+ .weekly-heading{min-height:0!important;padding:0 8px 10px!important;margin-bottom:12px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+ .weekly-heading>div:first-child{width:100%!important;min-width:0!important}
+ .weekly-heading h1{max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.15!important}
+ .weekly-heading p{width:100%!important;max-width:760px!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.4!important}
+ .week-actions{position:static!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;justify-content:center!important;flex-wrap:nowrap!important;margin-top:10px!important;box-sizing:border-box!important}
+ .week-actions span{min-width:0!important;white-space:nowrap!important}
+}
+
+
+/* QA FINAL — modal semanal sempre acima da grade */
+.modal-backdrop { z-index:10000 !important; padding:clamp(10px,3vw,24px)!important; overflow-y:auto!important; }
+.event-modal { position:relative; z-index:10001; max-height:calc(100dvh - 20px)!important; overflow-y:auto!important; box-sizing:border-box; }
+@media(max-width:600px){ .modal-backdrop{align-items:flex-start!important}.event-modal{width:min(620px,100%)!important;max-height:calc(100dvh - 20px)!important;margin:0 auto!important}.event-form{grid-template-columns:1fr!important} }
+
+
+/* =========================================================
+   QA — SETAS DA NAVEGAÇÃO SEMANAL
+   Evita que ‹ / › fiquem amontoadas em telas estreitas.
+   ========================================================= */
+@media (max-width: 1100px) {
+  .week-actions {
+    display: grid !important;
+    grid-template-columns: 36px minmax(150px, 1fr) 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: min(100%, 430px) !important;
+    max-width: 430px !important;
+    margin: 10px auto 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .week-actions button {
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+    font-size: 22px !important;
+  }
+
+  .week-actions span {
+    min-width: 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 36px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .week-actions {
+    grid-template-columns: 34px minmax(120px, 1fr) 34px !important;
+    width: min(100%, 330px) !important;
+    gap: 6px !important;
+  }
+
+  .week-actions button {
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    font-size: 20px !important;
+  }
+
+  .week-actions span {
+    font-size: 11px !important;
+    line-height: 34px !important;
+  }
+}
+
+
+/* =========================================================
+   QA — CARTÕES DA SEMANA
+   Textos longos nunca podem escapar do cartão/coluna.
+   ========================================================= */
+.magnet-card,
+.recurring-magnet {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.magnet-card strong,
+.magnet-card small,
+.recurring-magnet strong,
+.recurring-magnet small {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.magnet-card > :last-child,
+.recurring-magnet > :last-child {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.day-magnets {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 1100px) {
+  .weekly-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .weekly-heading {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .weekly-heading h1,
+  .weekly-heading p {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .weekly-board {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .weekly-heading h1 {
+    font-size: clamp(25px, 7vw, 32px) !important;
+    line-height: 1.05 !important;
+    white-space: normal !important;
+  }
+
+  .weekly-heading p {
+    white-space: normal !important;
+    line-height: 1.35 !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVIDADE FINAL — PLANNER SEMANAL
+   ========================================================= */
+.weekly-page {
+  width: 100% !important;
+  max-width: 1500px !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+}
+
+.weekly-heading,
+.weekly-heading > div,
+.week-actions,
+.weekly-board,
+.week-scroll-control,
+.week-board,
+.day-column,
+.magnet-card,
+.board-tools-row,
+.recurring-box {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.weekly-heading {
+  gap: 16px !important;
+}
+
+.week-board {
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.day-column {
+  min-width: 140px !important;
+}
+
+.magnet-card {
+  overflow: hidden !important;
+}
+
+.magnet-card strong,
+.magnet-card small,
+.recurring-magnet strong,
+.recurring-magnet small {
+  overflow-wrap: anywhere !important;
+}
+
+@media (max-width: 900px) {
+  .weekly-heading {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .week-actions {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .board-tools-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .recurring-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .recurring-head button {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .weekly-page {
+    padding-inline: 2px !important;
+  }
+
+  .weekly-heading h1 {
+    font-size: clamp(25px, 8vw, 34px) !important;
+  }
+
+  .weekly-heading p {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+  }
+
+  .week-actions {
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) 42px !important;
+    gap: 7px !important;
+  }
+
+  .week-actions span {
+    min-width: 0 !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  .week-board {
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .day-column {
+    min-width: 145px !important;
+  }
+
+  .board-tools-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .board-tool {
+    width: 100% !important;
+  }
+
+  .recurring-box {
+    padding: 14px !important;
+  }
+
+  .recurring-list {
+    grid-template-columns: 1fr !important;
+  }
+
+  .event-modal {
+    width: calc(100vw - 20px) !important;
+    max-height: calc(100dvh - 20px) !important;
+    overflow-y: auto !important;
+  }
+
+  .event-form {
+    grid-template-columns: 1fr !important;
+  }
+
+  .event-form label {
+    grid-column: auto !important;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap !important;
+  }
+
+  .modal-footer > * {
+    min-width: 0 !important;
+  }
+}
+/* =========================================================
+   MODO NOITE — PLANNER SEMANAL
+   ========================================================= */
+:host-context(.dark-mode) .weekly-page {
+  color: #e7efeb !important;
+}
+
+:host-context(.dark-mode) .weekly-heading h1,
+:host-context(.dark-mode) .weekly-heading p {
+  color: #eef5f1 !important;
+}
+
+:host-context(.dark-mode) .weekly-heading p {
+  color: #aebbb5 !important;
+}
+
+:host-context(.dark-mode) .week-actions span {
+  color: #b9c5bf !important;
+}
+
+:host-context(.dark-mode) .week-nav {
+  background: #343e39 !important;
+  border-color: #536059 !important;
+  color: #eef5f1 !important;
+}
+
+:host-context(.dark-mode) .weekly-board {
+  background: #222a27 !important;
+  border-color: #414d47 !important;
+}
+
+:host-context(.dark-mode) .day-column {
+  background: #343b38 !important;
+  border-color: #4d5953 !important;
+}
+
+:host-context(.dark-mode) .day-header {
+  background: #3b433f !important;
+  color: #eef3f0 !important;
+  border-color: #505c56 !important;
+}
+
+:host-context(.dark-mode) .day-column.today-column {
+  border-color: #68b994 !important;
+}
+
+:host-context(.dark-mode) .day-column:nth-child(n) .day-header {
+  background: #3b433f !important;
+}
+
+:host-context(.dark-mode) .magnet-card,
+:host-context(.dark-mode) .recurring-magnet {
+  background: #2f3733 !important;
+  border-color: #505c56 !important;
+  color: #eef3f0 !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.16) !important;
+}
+
+:host-context(.dark-mode) .magnet-card strong,
+:host-context(.dark-mode) .recurring-magnet strong {
+  color: #eef3f0 !important;
+}
+
+:host-context(.dark-mode) .magnet-card small,
+:host-context(.dark-mode) .recurring-magnet small {
+  color: #aebbb5 !important;
+}
+
+:host-context(.dark-mode) .day-empty {
+  color: #aebbb5 !important;
+  border-color: #59655f !important;
+}
+
+:host-context(.dark-mode) .board-add,
+:host-context(.dark-mode) .recurring-add {
+  background: #303a35 !important;
+  border-color: #536059 !important;
+  color: #9ed0b5 !important;
+}
+
+/* =========================================================
+   DARK MODE — SETAS SEMANAIS
+   Mantém a estrutura da Minha Semana intacta; só corrige
+   o fundo/contraste das setas no modo noite.
+   ========================================================= */
+html.dark-mode .weekly-page .week-actions button,
+:host-context(.dark-mode) .weekly-page .week-actions button {
+  background: #29322f !important;
+  border: 1px solid #536059 !important;
+  color: #eaf1ed !important;
+  box-shadow: none !important;
+}
+
+html.dark-mode .weekly-page .week-actions button:hover,
+:host-context(.dark-mode) .weekly-page .week-actions button:hover {
+  background: #34413b !important;
+  border-color: #68b994 !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   DARK MODE — ÁREA SEMANAL SEM FAIXAS BRANCAS
+   ========================================================= */
+:host-context(.dark-mode) {
+  display: block;
+  background: #151b19 !important;
+  color: #e7efeb !important;
+}
+
+html.dark-mode .weekly-page,
+:host-context(.dark-mode) .weekly-page {
+  width: 100% !important;
+  max-width: 1500px !important;
+  margin-inline: auto !important;
+  background: #151b19 !important;
+  color: #e7efeb !important;
+  text-align: center !important;
+}
+
+html.dark-mode .weekly-heading,
+:host-context(.dark-mode) .weekly-heading {
+  text-align: center !important;
+  align-items: center !important;
+}
+
+html.dark-mode .weekly-heading h1,
+html.dark-mode .weekly-heading p,
+:host-context(.dark-mode) .weekly-heading h1,
+:host-context(.dark-mode) .weekly-heading p {
+  text-align: center !important;
+}
+
+html.dark-mode .weekly-page .week-actions button,
+:host-context(.dark-mode) .weekly-page .week-actions button {
+  background: #29322f !important;
+  border: 1px solid #46534c !important;
+  color: #eaf1ed !important;
+  box-shadow: none !important;
+}
+
+html.dark-mode .weekly-page .weekly-board,
+:host-context(.dark-mode) .weekly-page .weekly-board {
+  background: #202925 !important;
+  border-color: #3d4943 !important;
+}
+
+/* =========================================================
+   CORREÇÃO FINAL — MINHA SEMANA CENTRALIZADA
+   ========================================================= */
+html.dark-mode .weekly-page,
+:host-context(.dark-mode) .weekly-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding-inline: clamp(8px,2vw,24px) !important;
+  overflow-x: hidden !important;
+  text-align: center !important;
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .weekly-heading,
+:host-context(.dark-mode) .weekly-heading {
+  width: 100% !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+html.dark-mode .weekly-heading > div {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+html.dark-mode .weekly-heading h1,
+html.dark-mode .weekly-heading p,
+html.dark-mode .weekly-heading .kicker {
+  text-align: center !important;
+}
+
+html.dark-mode .weekly-heading h1 {
+  color: #eef5f1 !important;
+}
+
+html.dark-mode .weekly-heading p {
+  color: #aebbb5 !important;
+}
+
+html.dark-mode .week-actions {
+  width: min(100%, 560px) !important;
+  margin-inline: auto !important;
+  justify-content: center !important;
+}
+
+html.dark-mode .week-actions button,
+:host-context(.dark-mode) .week-actions button {
+  background: #29322f !important;
+  border: 1px solid #536059 !important;
+  color: #eef5f1 !important;
+  box-shadow: none !important;
+}
+
+html.dark-mode .week-actions button:hover,
+:host-context(.dark-mode) .week-actions button:hover {
+  background: #34413b !important;
+  border-color: #68b994 !important;
+}
+
+html.dark-mode .weekly-board,
+:host-context(.dark-mode) .weekly-board {
+  width: 100% !important;
+  max-width: 100% !important;
+  background: #202925 !important;
+  border-color: #3d4943 !important;
+}
+
+html.dark-mode .board-tools-row,
+:host-context(.dark-mode) .board-tools-row {
+  background: transparent !important;
+}
+
+html.dark-mode .board-tool,
+:host-context(.dark-mode) .board-tool {
+  background: #29322f !important;
+  border-color: #4c5852 !important;
+  color: #eaf1ed !important;
+}
+
+@media (max-width: 700px) {
+  html.dark-mode .weekly-page,
+  :host-context(.dark-mode) .weekly-page {
+    padding-inline: 6px !important;
+  }
+
+  html.dark-mode .weekly-heading h1 {
+    font-size: clamp(28px, 8vw, 36px) !important;
+    line-height: 1.05 !important;
+  }
+
+  html.dark-mode .week-actions {
+    grid-template-columns: 42px minmax(0,1fr) 42px !important;
+  }
+}
+
+
+/* =========================================================
+   NOITE — MINHA SEMANA: ZERO CARDS BRANCOS
+   ========================================================= */
+:host-context(.dark-mode) .weekly-page,
+:host-context(.dark-mode) .weekly-board,
+:host-context(.dark-mode) .week-board,
+:host-context(.dark-mode) .day-column,
+:host-context(.dark-mode) .magnet-card,
+:host-context(.dark-mode) .recurring-magnet,
+:host-context(.dark-mode) .board-tool,
+:host-context(.dark-mode) .recurring-box {
+  background: #202925 !important;
+  color: #eaf1ed !important;
+  border-color: #3d4943 !important;
+}
+
+:host-context(.dark-mode) .day-column {
+  background: #29322f !important;
+}
+
+:host-context(.dark-mode) .magnet-card,
+:host-context(.dark-mode) .recurring-magnet,
+:host-context(.dark-mode) .board-tool {
+  background: #2f3733 !important;
+}
+
+:host-context(.dark-mode) .day-add,
+:host-context(.dark-mode) .week-actions button {
+  background: #29322f !important;
+  color: #eaf1ed !important;
+  border-color: #536059 !important;
+}
+
+:host-context(.dark-mode) .event-modal,
+:host-context(.dark-mode) .modal-head > button {
+  background: #2b332f !important;
+  color: #eaf1ed !important;
+  border-color: #46534c !important;
+}
+
+:host-context(.dark-mode) .event-form input,
+:host-context(.dark-mode) .event-form textarea,
+:host-context(.dark-mode) .event-form select {
+  background: #202925 !important;
+  color: #eef5f1 !important;
+  border-color: #536059 !important;
+}
+
+
+
+/* NOITE — planner semanal sem fundos brancos */
+html.dark-mode .weekly-page {
+  color: #edf3f0 !important;
+  background: transparent !important;
+}
+html.dark-mode .weekly-page .weekly-heading h1,
+html.dark-mode .weekly-page .weekly-heading p,
+html.dark-mode .weekly-page .week-actions span {
+  color: #edf3f0 !important;
+}
+html.dark-mode .weekly-page .week-actions button {
+  background: #2c3531 !important;
+  border-color: #4a5750 !important;
+  color: #dce9e2 !important;
+}
+html.dark-mode .weekly-page .weekly-board {
+  background: #252c29 !important;
+  border-color: #414c47 !important;
+}
+html.dark-mode .weekly-page .day-column {
+  background: #202623 !important;
+  border-color: #4b5751 !important;
+}
+html.dark-mode .weekly-page .today-column {
+  background: #26332d !important;
+  border-color: #72b995 !important;
+}
+html.dark-mode .weekly-page .magnet-card,
+html.dark-mode .weekly-page .recurring-magnet,
+html.dark-mode .weekly-page .board-tool {
+  background: #303834 !important;
+  border-color: #4c5852 !important;
+}
+html.dark-mode .weekly-page .magnet-card strong,
+html.dark-mode .weekly-page .recurring-magnet strong,
+html.dark-mode .weekly-page .board-tool b {
+  color: #edf3f0 !important;
+}
+
+.recurring-template-hint {
+  margin: 6px 0 0;
+  color: #71817a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.recurring-error {
+  display: block;
+  margin: 6px 0 0;
+  color: #a24b45;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+:host-context(.home-weekly-planner) .weekly-heading {
+  min-height: 0 !important;
+  padding: 0 8px 10px !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+}
+
+:host-context(.home-weekly-planner) .weekly-heading > div:first-child {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+:host-context(.home-weekly-planner) .weekly-heading p {
+  max-width: min(100%, 760px) !important;
+  white-space: normal !important;
+}
+
+:host-context(.home-weekly-planner) .week-actions {
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: min(100%, 430px) !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+}

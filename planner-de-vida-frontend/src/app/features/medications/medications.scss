@@ -1,0 +1,306 @@
+:host{display:block}.medications-page{width:min(980px,100%);margin:0 auto;color:#202c27}.medications-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}.eyebrow,.kicker{display:inline-flex;align-items:center;gap:6px;color:#718e81;font-size:10px;font-weight:800;letter-spacing:.16em}.eyebrow mat-icon{width:16px;height:16px;font-size:16px}.medications-hero h1{margin:7px 0 5px;font-size:clamp(30px,4vw,42px);line-height:1;letter-spacing:-.045em}.medications-hero p{margin:0;color:#7d8983;font-size:13px}.primary-action,.empty-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:13px;background:#2f8b68;color:#fff;cursor:pointer;font-weight:750}.primary-action{min-height:42px;padding:0 16px;box-shadow:0 9px 22px rgba(47,139,104,.18)}.primary-action mat-icon,.empty-action mat-icon{width:18px;height:18px;font-size:18px}.medication-panel{overflow:hidden;border:1px solid #e5ece8;border-radius:22px;background:rgba(255,255,255,.92);box-shadow:0 16px 42px rgba(37,59,49,.06)}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid #edf2ef}.panel-head h2{margin:4px 0 0;color:#28362f;font-size:18px}.count{padding:7px 10px;border-radius:999px;background:#f1f7f4;color:#6e8378;font-size:10px;font-weight:700}.medication-list{padding:8px}.medication-card{display:grid;grid-template-columns:42px minmax(0,1fr) auto 30px auto;align-items:center;gap:12px;min-height:74px;padding:11px 13px;border:1px solid transparent;border-radius:16px;background:transparent;transition:.16s ease}.medication-card:hover{background:#f7fbf9;border-color:#e5eee9}.dose-toggle,.med-main,.med-check,.card-actions button{border:0;background:transparent;cursor:pointer}.dose-toggle{padding:0}.med-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#edf5f2;color:#43846b}.med-icon mat-icon{width:21px;height:21px;font-size:21px}.med-main{text-align:left;padding:0}.med-main strong,.med-main small{display:block}.med-main strong{color:#34443c;font-size:12px;font-weight:750}.med-main small{margin-top:3px;color:#8b9691;font-size:9px}.med-time{min-width:54px;color:#65786e;font-size:12px;font-weight:800;text-align:center}.med-check{color:#b6c2bc;padding:3px}.med-check mat-icon{width:21px;height:21px;font-size:21px}.medication-card.taken{background:#f3faf6}.medication-card.taken .med-icon,.medication-card.taken .med-check{color:#2f8b68}.card-actions{display:flex;gap:2px}.card-actions button{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;color:#80908a}.card-actions button:hover{background:#edf5f2;color:#3b8068}.card-actions mat-icon{width:17px;height:17px;font-size:17px}.empty-state{min-height:260px;display:grid;place-items:center;align-content:center;gap:7px;padding:35px 20px;color:#66766e;text-align:center}.empty-state>mat-icon{width:26px;height:26px;font-size:26px}.empty-icon{width:50px;height:50px;display:grid;place-items:center;margin-bottom:4px;border-radius:16px;background:#eaf5f0;color:#3b916e}.empty-icon mat-icon{width:24px;height:24px;font-size:24px}.empty-state strong{font-size:13px}.empty-state small{color:#8c9892;font-size:10px}.empty-action{min-height:36px;margin-top:7px;padding:0 13px;font-size:10px}.status{display:flex;align-items:center;gap:8px;margin-bottom:13px;padding:10px 12px;border-radius:12px;font-size:11px}.status mat-icon{width:18px;height:18px;font-size:18px}.status.error{border:1px solid #f1d9d5;background:#fff7f6;color:#a4574f}.med-tip{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;color:#8b9791;font-size:10px;text-align:center}.med-tip mat-icon{width:15px;height:15px;font-size:15px}.modal-backdrop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(27,45,48,.45);backdrop-filter:blur(7px)}.med-modal{position:relative;width:min(680px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:28px;border:1px solid #e1ece7;border-radius:24px;background:#fff;box-shadow:0 28px 70px rgba(38,72,68,.24)}.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid #e0ebe7;border-radius:50%;background:#f7fbfa;color:#64817b;font-size:22px;cursor:pointer}.modal-kicker{color:#4f9f83;font-size:10px;font-weight:900;letter-spacing:.14em}.med-modal h2{margin:6px 0;color:#263d42;font-size:25px;letter-spacing:-.035em}.med-modal>p{margin:0 0 18px;color:#7b8e90;font-size:12px;line-height:1.55}.recipe-upload{display:flex;align-items:center;gap:12px;padding:13px;border:1px dashed #a9cfc0;border-radius:15px;background:#f5fbf8;cursor:pointer}.recipe-upload input{display:none}.recipe-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#e3f4ec;font-size:20px}.recipe-upload strong,.recipe-upload small{display:block}.recipe-upload strong{color:#3e6557;font-size:11px}.recipe-upload small{margin-top:3px;color:#8b9c95;font-size:9px}.recipe-preview{display:block;width:100%;max-height:180px;object-fit:contain;margin-top:9px;border-radius:12px;background:#f5f7f6}.ocr-message{margin-top:8px;padding:9px 11px;border-radius:10px;background:#f3f8f6;color:#667d73;font-size:10px;line-height:1.5}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}.form-grid label{display:block}.form-grid label.full{grid-column:1/-1}.form-grid label>span{display:block;margin-bottom:6px;color:#40585b;font-size:10px;font-weight:800}.form-grid input,.form-grid textarea,.form-grid select{width:100%;box-sizing:border-box;border:1px solid #dce9e6;border-radius:11px;background:#f9fcfb;color:#294045;outline:none;font:inherit;padding:10px 12px;font-size:11px}.form-grid input{height:42px}.form-grid textarea{min-height:75px;resize:vertical}.form-grid select{height:42px}.form-grid input:focus,.form-grid textarea:focus,.form-grid select:focus{border-color:#65ad91;box-shadow:0 0 0 4px rgba(101,173,145,.11)}.modal-error{display:flex;align-items:center;gap:7px;margin-top:10px;padding:10px 12px;border:1px solid #f1d9d5;border-radius:11px;background:#fff5f4;color:#a4574f;font-size:10px;line-height:1.45}.modal-error mat-icon{width:17px;height:17px;font-size:17px;flex:0 0 auto}.safety-note{margin-top:14px;padding:10px 12px;border-radius:11px;background:#fff8e9;color:#816d45;font-size:9px;line-height:1.5}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.modal-cancel,.modal-save{min-width:115px;height:42px;padding:0 16px;border-radius:11px;font-size:11px;font-weight:800;cursor:pointer}.modal-cancel{border:1px solid #dce9e6;background:#fff;color:#628078}.modal-save{border:0;color:#fff;background:linear-gradient(135deg,#5798bd,#4f9f83)}.modal-save:disabled{opacity:.45;cursor:not-allowed}:host-context(.dark-mode) .medications-page{color:#eef3f0}:host-context(.dark-mode) .medication-panel{border-color:#4e5954;background:#383e3b}:host-context(.dark-mode) .panel-head{border-color:#4b5550}:host-context(.dark-mode) .panel-head h2,:host-context(.dark-mode) .med-main strong{color:#eef3f0}:host-context(.dark-mode) .medication-card:hover{background:#414844;border-color:#515c56}:host-context(.dark-mode) .medication-card.taken{background:#30453a}:host-context(.dark-mode) .med-main small,:host-context(.dark-mode) .med-time{color:#aab7b0}:host-context(.dark-mode) .med-icon{background:#29483a;color:#9cddb9}:host-context(.dark-mode) .med-modal{background:#343a37;border-color:#515b56}:host-context(.dark-mode) .med-modal h2,:host-context(.dark-mode) .form-grid label>span{color:#eef3f0}:host-context(.dark-mode) .form-grid input,:host-context(.dark-mode) .form-grid textarea,:host-context(.dark-mode) .form-grid select{background:#2e3431;border-color:#525c57;color:#eef3f0}@media(max-width:700px){.medications-hero{align-items:flex-start;flex-direction:column}.primary-action{align-self:stretch}.form-grid{grid-template-columns:1fr}.form-grid label.full{grid-column:auto}.med-modal{padding:23px 18px}.medication-card{grid-template-columns:40px minmax(0,1fr) auto 30px}.card-actions{display:none}}
+
+/* =========================================================
+   RESPONSIVIDADE FINAL — MEDICAMENTOS
+   ========================================================= */
+.medications-page {
+  width: 100% !important;
+  max-width: 980px !important;
+  min-width: 0 !important;
+}
+
+.medications-hero,
+.medication-panel,
+.medication-list,
+.medication-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 850px) {
+  .medications-hero {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .medications-hero .primary-action {
+    width: 100% !important;
+  }
+
+  .medication-card {
+    grid-template-columns: 40px minmax(0, 1fr) auto 30px !important;
+  }
+
+  .card-actions {
+    display: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .medications-page {
+    padding-inline: 0 !important;
+  }
+
+  .medication-card {
+    grid-template-columns: 38px minmax(0, 1fr) 30px !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+
+  .med-time {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    text-align: left !important;
+    min-width: 0 !important;
+    margin-top: -5px !important;
+  }
+
+  .med-check {
+    grid-column: 3 !important;
+    grid-row: 1 / span 2 !important;
+  }
+
+  .med-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .med-modal {
+    width: 100% !important;
+    max-height: calc(100dvh - 20px) !important;
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse !important;
+  }
+
+  .modal-actions button {
+    width: 100% !important;
+  }
+}
+
+.medication-card .dose-toggle,
+.medication-card .med-main {
+  cursor: default;
+}
+
+.medication-card {
+  grid-template-columns: 42px minmax(0, 1fr) auto auto;
+}
+
+@media (max-width: 850px) {
+  .medication-card {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .medication-card {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+}
+
+.recipe-items {
+  margin-top: 9px;
+  padding: 10px 12px;
+  border: 1px solid #dfece6;
+  border-radius: 12px;
+  background: #f8fbf9;
+  color: #40584f;
+  font-size: 10px;
+}
+
+.recipe-time-note {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #fff8e9;
+  color: #816d45;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.recipe-items ol {
+  display: grid;
+  gap: 5px;
+  max-height: 120px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding-left: 24px;
+}
+
+.recipe-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 7px;
+}
+
+.recipe-items li.current {
+  background: #e8f4ee;
+  color: #286c50;
+  font-weight: 700;
+}
+
+.recipe-items li.saved {
+  color: #7b8c83;
+}
+
+.recipe-items li small {
+  flex: 0 0 auto;
+  color: #7b8c83;
+}
+
+:host-context(.dark-mode) .recipe-items {
+  border-color: #505b55;
+  background: #2e3431;
+  color: #eef3f0;
+}
+
+:host-context(.dark-mode) .recipe-items li.current {
+  background: #30453a;
+  color: #b6e2c6;
+}
+
+.medications-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.emergency-contact-action {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid #d5e7de;
+  border-radius: 13px;
+  background: #f5faf7;
+  color: #3d765d;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.emergency-contact-action mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.emergency-provider-status {
+  margin: 14px 0 4px;
+  padding: 11px 12px;
+  border: 1px solid #eddcb9;
+  border-radius: 11px;
+  background: #fff9eb;
+  color: #806b43;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.emergency-provider-status.ready {
+  border-color: #c6e4d4;
+  background: #f1faf5;
+  color: #397454;
+}
+
+.emergency-retry {
+  display: block;
+  margin-top: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.emergency-contact-form {
+  margin-top: 16px;
+}
+
+.emergency-checkbox {
+  display: flex !important;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.emergency-checkbox input {
+  width: 16px !important;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  padding: 0 !important;
+  accent-color: #3f9c73;
+}
+
+.emergency-checkbox span {
+  margin: 0 !important;
+  font-weight: 600 !important;
+  line-height: 1.45;
+}
+
+.emergency-contact-actions {
+  flex-wrap: wrap;
+}
+
+.emergency-remove {
+  margin-right: auto;
+  border: 1px solid #f0d1cc;
+  border-radius: 11px;
+  background: #fff7f6;
+  color: #a4574f;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.emergency-remove:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+:host-context(.dark-mode) .emergency-contact-action {
+  border-color: #456b59;
+  background: #294437;
+  color: #a6e2c3;
+}
+
+:host-context(.dark-mode) .emergency-provider-status {
+  border-color: #685b3e;
+  background: #3b3528;
+  color: #ead9aa;
+}
+
+:host-context(.dark-mode) .emergency-provider-status.ready {
+  border-color: #456b59;
+  background: #294437;
+  color: #a6e2c3;
+}
+
+:host-context(.dark-mode) .emergency-remove {
+  border-color: #82504d;
+  background: #3b2d2d;
+  color: #f0aaa2;
+}
+
+@media (max-width: 850px) {
+  .medications-hero-actions {
+    width: 100%;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .emergency-contact-action {
+    width: 100%;
+  }
+}

@@ -1,0 +1,58 @@
+<main class="signup-page">
+  <section class="signup-card">
+    <div class="signup-brand">
+      <span class="signup-mark">✓</span>
+      <span><strong>Ré•Member</strong><small>Sua vida, organizada</small></span>
+    </div>
+
+    <span class="eyebrow">COMEÇAR É UM PASSO</span>
+    <h1>Crie sua conta</h1>
+    <p class="intro">Monte seu planner e deixe sua rotina mais leve, do seu jeito.</p>
+
+    <div class="google-signup-section">
+      <span class="google-signup-label">CADASTRE-SE PELO GOOGLE</span>
+      <div class="google-button-wrap" #googleButton aria-label="Cadastrar com Google">
+        @if (googleLoading) {
+          <span class="google-loading">Conectando ao Google...</span>
+        }
+      </div>
+      @if (!googleAvailable && !googleLoading) {
+        <small class="google-unavailable">O cadastro pelo Google ainda não está configurado no servidor.</small>
+      }
+    </div>
+
+    <div class="signup-divider"><span>ou cadastre-se com e-mail</span></div>
+
+    <form (ngSubmit)="submit()">
+      <label>
+        <span>Nome</span>
+        <input type="text" name="name" [(ngModel)]="name" autocomplete="name" placeholder="Como você quer ser chamada?">
+      </label>
+
+      <label>
+        <span>E-mail</span>
+        <input type="email" name="email" [(ngModel)]="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+      </label>
+
+      <label>
+        <span>Senha</span>
+        <input type="password" name="password" [(ngModel)]="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+      </label>
+
+      <label>
+        <span>Confirmar senha</span>
+        <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" autocomplete="new-password" placeholder="Digite a senha novamente">
+      </label>
+
+      @if (error) {
+        <div class="signup-error">{{ error }}</div>
+      }
+
+      <button class="signup-button" type="submit" [disabled]="loading">
+        {{ loading ? 'Criando conta...' : 'Criar minha conta' }}
+      </button>
+    </form>
+
+    <button type="button" class="back-login" (click)="backToLogin()">Já tenho uma conta · Entrar</button>
+  </section>
+</main>

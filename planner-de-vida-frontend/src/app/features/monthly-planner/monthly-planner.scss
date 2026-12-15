@@ -1,0 +1,1037 @@
+.monthly-page { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.monthly-page {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 26px 0 40px;
+}
+
+.monthly-heading {
+  position: relative;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.monthly-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.monthly-title > span {
+  color: #3d9a72;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.monthly-title h1 {
+  margin: 5px 0;
+  color: #26352e;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -.035em;
+}
+
+.monthly-title p {
+  margin: 0;
+  color: #78847f;
+  font-size: 12px;
+}
+
+.monthly-actions {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.monthly-actions button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dbe5e0;
+  border-radius: 10px;
+  background: #fff;
+  color: #31423a;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.monthly-actions button:hover {
+  border-color: #71b292;
+  background: #f1f8f4;
+}
+
+.monthly-actions .today-button {
+  width: auto;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.monthly-actions strong {
+  min-width: 125px;
+  color: #52615b;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.calendar-card {
+  overflow: hidden;
+  border: 1px solid #e0e9e4;
+  border-radius: 18px;
+  background: #f4f7f5;
+  box-shadow: 0 12px 32px rgba(42, 65, 54, .06);
+}
+
+.week-header,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.week-header {
+  border-bottom: 1px solid #dce6e1;
+  background: #eef4f1;
+}
+
+.week-header > div {
+  padding: 11px 12px;
+  color: #829089;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-align: left;
+}
+
+.calendar-day {
+  min-height: 145px;
+  padding: 10px;
+  border-right: 1px solid #e0e8e4;
+  border-bottom: 1px solid #e0e8e4;
+  background: #fbfdfc;
+}
+
+.calendar-day:nth-child(7n) {
+  border-right: 0;
+}
+
+.calendar-day:nth-last-child(-n + 7) {
+  border-bottom: 0;
+}
+
+.calendar-day.other-month {
+  background: #f1f4f2;
+  opacity: .55;
+}
+
+.calendar-day.today {
+  background: #eef9f3;
+  box-shadow: inset 0 0 0 2px rgba(62, 156, 115, .42);
+}
+
+.day-number {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: #53625b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.calendar-day.today .day-number > span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #3f9c73;
+  color: #fff;
+}
+
+.day-number small {
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #d8efe3;
+  color: #3f8e6b;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.month-event {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 5px 6px;
+  border: 1px solid #e1e9e5;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(42, 65, 54, .05);
+}
+
+.month-event.urgent {
+  border-color: #f0b0b0;
+  background: #fff5f5;
+}
+
+.event-icon {
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+.event-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.event-info strong {
+  overflow: hidden;
+  color: #405048;
+  font-size: 10px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-info small {
+  color: #8a9690;
+  font-size: 8px;
+}
+
+.calendar-loading {
+  padding: 14px;
+  color: #7e8b85;
+  font-size: 11px;
+  text-align: center;
+}
+
+.monthly-error {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid #f0caca;
+  border-radius: 10px;
+  background: #fff4f4;
+  color: #b35e5e;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .monthly-page {
+    width: min(100% - 20px, 760px);
+  }
+
+  .monthly-heading {
+    padding-bottom: 52px;
+  }
+
+  .monthly-actions {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .calendar-day {
+    min-height: 115px;
+    padding: 7px;
+  }
+
+  .month-event {
+    grid-template-columns: 20px minmax(0, 1fr);
+    padding: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .monthly-page {
+    width: calc(100% - 12px);
+    padding-top: 16px;
+  }
+
+  .calendar-card {
+    overflow-x: auto;
+  }
+
+  .week-header,
+  .calendar-grid {
+    min-width: 720px;
+  }
+
+  .monthly-title p {
+    max-width: 310px;
+  }
+}
+
+
+.monthly-notes {
+  margin-top: 16px;
+  padding: 18px 20px 20px;
+  border: 1px solid #e0e9e4;
+  border-radius: 18px;
+  background: #fbfdfc;
+  box-shadow: 0 10px 28px rgba(42, 65, 54, .05);
+}
+
+.notes-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 11px;
+}
+
+.notes-heading span {
+  color: #3d9a72;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.notes-heading h2 {
+  margin: 4px 0 0;
+  color: #33443c;
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+
+.notes-heading small {
+  color: #84918b;
+  font-size: 10px;
+}
+
+.monthly-notes textarea {
+  width: 100%;
+  min-height: 105px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce7e1;
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: #43524b;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.monthly-notes textarea:focus {
+  border-color: #78b899;
+  box-shadow: 0 0 0 3px rgba(63, 156, 115, .10);
+}
+
+.monthly-note-add-button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #b9dccb;
+  border-radius: 10px;
+  background: #eef9f3;
+  color: #31815f;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.monthly-note-add-button:hover {
+  border-color: #78b899;
+  background: #e1f3ea;
+}
+
+.monthly-notes-hint {
+  display: block;
+  margin: -4px 0 12px;
+  color: #84918b;
+  font-size: 10px;
+}
+
+.monthly-annotations-list {
+  display: grid;
+  gap: 9px;
+}
+
+.monthly-annotation-card {
+  padding: 12px 14px;
+  border: 1px solid #dce7e1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.monthly-annotation-head,
+.monthly-annotation-actions,
+.monthly-annotation-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.monthly-annotation-head time {
+  color: #458b69;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.monthly-annotation-actions button,
+.monthly-annotation-confirm button {
+  padding: 5px 8px;
+  border: 1px solid #dce7e1;
+  border-radius: 7px;
+  background: #f8fbf9;
+  color: #52635c;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.monthly-annotation-actions .delete,
+.monthly-annotation-confirm button:first-of-type {
+  color: #ad5148;
+}
+
+.monthly-annotation-card p {
+  margin: 9px 0 0;
+  color: #43524b;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.monthly-annotations-empty {
+  padding: 16px;
+  border: 1px dashed #d4e2da;
+  border-radius: 12px;
+  color: #718078;
+  font-size: 11px;
+  text-align: center;
+}
+
+.annotation-modal-footer {
+  justify-content: flex-end;
+}
+
+.annotation-modal .monthly-error {
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .notes-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .monthly-note-add-button {
+    width: 100%;
+  }
+}
+
+
+/* Modo Noite — calendário mensal */
+:host-context(.dark-mode) .monthly-page {
+  color: #e8f0ec;
+}
+:host-context(.dark-mode) .monthly-title > span {
+  color: #69c39a;
+}
+:host-context(.dark-mode) .monthly-title h1 {
+  color: #edf4f1;
+}
+:host-context(.dark-mode) .monthly-title p {
+  color: #a9b7b1;
+}
+:host-context(.dark-mode) .monthly-actions button {
+  background: #29322f;
+  border-color: #43504a;
+  color: #edf4f1;
+}
+:host-context(.dark-mode) .monthly-actions button:hover {
+  background: #33413a;
+  border-color: #65b991;
+  color: #ffffff;
+}
+:host-context(.dark-mode) .monthly-actions strong {
+  color: #b9c7c1;
+}
+
+:host-context(.dark-mode) .calendar-card {
+  background: #242c29;
+  border-color: #3c4843;
+  box-shadow: 0 12px 32px rgba(0,0,0,.20);
+}
+:host-context(.dark-mode) .week-header {
+  background: #2c3632;
+  border-color: #3c4843;
+}
+:host-context(.dark-mode) .week-header > div {
+  color: #aab9b2;
+}
+:host-context(.dark-mode) .calendar-day {
+  background: #29322f;
+  border-color: #3c4843;
+}
+:host-context(.dark-mode) .calendar-day.other-month {
+  background: #222925;
+  opacity: .62;
+}
+:host-context(.dark-mode) .calendar-day.today {
+  background: #294437;
+  box-shadow: inset 0 0 0 2px rgba(91,190,147,.62);
+}
+:host-context(.dark-mode) .day-number {
+  color: #dce8e2;
+}
+:host-context(.dark-mode) .calendar-day.today .day-number > span {
+  background: #3ca477;
+  color: #ffffff;
+}
+:host-context(.dark-mode) .day-number small {
+  background: #315a48;
+  color: #9fe0bf;
+}
+:host-context(.dark-mode) .month-event {
+  background: #323b37;
+  border-color: #46534d;
+  box-shadow: 0 3px 8px rgba(0,0,0,.14);
+}
+:host-context(.dark-mode) .month-event.urgent {
+  background: #442f31;
+  border-color: #8b5559;
+}
+:host-context(.dark-mode) .event-info strong {
+  color: #e5eee9;
+}
+:host-context(.dark-mode) .event-info small {
+  color: #aab7b1;
+}
+:host-context(.dark-mode) .calendar-loading {
+  color: #aebbb5;
+}
+:host-context(.dark-mode) .monthly-error {
+  background: #402d2f;
+  border-color: #805357;
+  color: #f0aaaa;
+}
+:host-context(.dark-mode) .monthly-notes {
+  background: #242c29;
+  border-color: #3c4843;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18);
+}
+:host-context(.dark-mode) .notes-heading span {
+  color: #69c39a;
+}
+:host-context(.dark-mode) .notes-heading h2 {
+  color: #e8f0ec;
+}
+:host-context(.dark-mode) .notes-heading small {
+  color: #a9b7b1;
+}
+:host-context(.dark-mode) .monthly-notes textarea {
+  background: #1c2321;
+  border-color: #414d48;
+  color: #e6efeb;
+}
+:host-context(.dark-mode) .monthly-notes textarea::placeholder {
+  color: #7f8d87;
+}
+:host-context(.dark-mode) .monthly-notes textarea:focus {
+  border-color: #65b991;
+  box-shadow: 0 0 0 3px rgba(63,156,115,.16);
+}
+:host-context(.dark-mode) .monthly-note-add-button {
+  background: #294437;
+  border-color: #456b59;
+  color: #a6e2c3;
+}
+:host-context(.dark-mode) .monthly-notes-hint {
+  color: #a9b7b1;
+}
+:host-context(.dark-mode) .monthly-annotation-card {
+  background: #1c2321;
+  border-color: #414d48;
+}
+:host-context(.dark-mode) .monthly-annotation-card p {
+  color: #e6efeb;
+}
+:host-context(.dark-mode) .monthly-annotation-actions button,
+:host-context(.dark-mode) .monthly-annotation-confirm button,
+:host-context(.dark-mode) .monthly-annotations-empty {
+  background: #252d2a;
+  border-color: #46514c;
+  color: #d3ded8;
+}
+:host-context(.dark-mode) .monthly-annotation-head time {
+  color: #8ad1ac;
+}
+
+
+.add-event-button{width:auto!important;padding:0 14px!important;border-color:#b9dccb!important;background:#eef9f3!important;color:#31815f!important;font-size:11px!important;font-weight:800!important}.add-event-button:hover{background:#e1f3ea!important;border-color:#78b899!important}.monthly-event-form{margin-top:16px;padding:18px 20px 20px;border:1px solid #dce9e2;border-radius:18px;background:#fbfdfc;box-shadow:0 10px 28px rgba(42,65,54,.06)}.event-form-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.event-form-heading span{color:#3d9a72;font-size:9px;font-weight:800;letter-spacing:.15em}.event-form-heading h2{margin:4px 0 0;color:#33443c;font-size:18px}.close-form-button{width:32px!important;height:32px!important;border:1px solid #dbe5e0!important;border-radius:9px!important;background:#fff!important;color:#66756e!important;font-size:20px!important;cursor:pointer}.event-form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}.event-form-grid label{display:flex;flex-direction:column;gap:6px;color:#65736d;font-size:10px;font-weight:800}.event-form-grid .description-field{grid-column:span 3}.event-form-grid input{box-sizing:border-box;width:100%;height:38px;padding:0 10px;border:1px solid #dce7e1;border-radius:9px;outline:none;background:#fff;color:#405048;font:inherit;font-size:11px}.event-form-grid input:focus{border-color:#78b899;box-shadow:0 0 0 3px rgba(63,156,115,.10)}.event-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.event-form-actions button{min-height:36px;padding:0 14px;border-radius:9px;cursor:pointer;font-size:11px;font-weight:800}.cancel-event-button{border:1px solid #dbe5e0;background:#fff;color:#64726c}.save-event-button{border:1px solid #3f9c73;background:#3f9c73;color:#fff}.save-event-button:disabled{cursor:not-allowed;opacity:.5}@media(max-width:700px){.monthly-actions{flex-wrap:wrap;justify-content:center}.add-event-button{order:-1;width:100%!important}.event-form-grid{grid-template-columns:1fr}.event-form-grid .description-field{grid-column:auto}}:host-context(.dark-mode) .add-event-button{background:#294437!important;border-color:#456b59!important;color:#a6e2c3!important}:host-context(.dark-mode) .monthly-event-form{background:#242c29;border-color:#3c4843}:host-context(.dark-mode) .event-form-heading h2{color:#e8f0ec}:host-context(.dark-mode) .event-form-grid label{color:#aebbb5}:host-context(.dark-mode) .event-form-grid input{background:#1c2321;border-color:#414d48;color:#e6efeb}:host-context(.dark-mode) .cancel-event-button,:host-context(.dark-mode) .close-form-button{background:#29322f!important;border-color:#43504a!important;color:#dce8e2!important}
+
+
+/* Modal de compromisso — mesmo padrão do Planner Semanal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,30,25,.45);display:grid;place-items:center;padding:20px;z-index:1000}
+.event-modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.2);box-sizing:border-box}
+.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.modal-kicker{font-size:10px;letter-spacing:.12em;font-weight:800;color:#4c9a77}
+.modal-head h2{margin:5px 0 0;color:#26352e;font-size:24px;letter-spacing:-.03em}
+.modal-close{border:0!important;background:#eef2ef!important;border-radius:9px!important;width:32px!important;height:32px!important;font-size:20px!important;cursor:pointer!important;color:#26352e!important}
+.event-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.event-form label{display:flex;flex-direction:column;gap:5px}
+.event-form label.full-field{grid-column:1/-1}
+.event-form span{font-size:10px;font-weight:800;color:#5d6c65}
+.event-form input,.event-form textarea,.event-form select{box-sizing:border-box;width:100%;border:1px solid #dbe5df;border-radius:9px;padding:9px;font:inherit;background:#fff;color:#3f4f48;outline:none}
+.event-form input,.event-form select{height:36px}
+.event-form textarea{min-height:68px;resize:vertical}
+.event-form input:focus,.event-form textarea:focus,.event-form select:focus{border-color:#78b899;box-shadow:0 0 0 3px rgba(63,156,115,.10)}
+.modal-footer{display:flex;align-items:center;gap:8px;margin-top:16px}
+.footer-spacer{flex:1}
+.modal-footer button{border:0;border-radius:9px;padding:9px 14px;cursor:pointer;font:inherit;font-size:12px}
+.cancel-modal-button{background:#eef0ef;color:#3e4944}
+.save-modal-button{background:#4c9a77;color:#fff}
+.delete-event-button{background:#fff0ee;color:#b2544b;border:1px solid #f0c4be!important}
+.delete-event-button:hover{background:#ffe7e3}
+.modal-footer button:disabled{opacity:.55;cursor:not-allowed}
+.month-event{cursor:pointer}
+.month-event:hover{border-color:#9bcbb3;transform:translateY(-1px);box-shadow:0 5px 12px rgba(30,50,40,.08)}
+@media(max-width:600px){.event-modal{padding:16px}.event-form{grid-template-columns:1fr}.event-form label.full-field{grid-column:auto}.modal-head h2{font-size:21px}}
+:host-context(.dark-mode) .event-modal{background:#252b29;border-color:#3d4843}
+:host-context(.dark-mode) .modal-head h2{color:#eef4f0}
+:host-context(.dark-mode) .modal-kicker{color:#69c39a}
+:host-context(.dark-mode) .modal-close{background:#303734!important;color:#eef4f0!important}
+:host-context(.dark-mode) .event-form span{color:#b9c5bf}
+:host-context(.dark-mode) .event-form input,:host-context(.dark-mode) .event-form textarea,:host-context(.dark-mode) .event-form select{background:#1d2421;border-color:#46514c;color:#e7efeb}
+:host-context(.dark-mode) .cancel-modal-button{background:#303734;color:#dce6e1}
+:host-context(.dark-mode) .delete-event-button{background:#3b2d2d;color:#f0aaa2;border-color:#82504d!important}
+
+
+.monthly-add-row{display:flex;justify-content:flex-end;align-items:center;margin:12px 0 10px}.monthly-add-row .add-event-button{height:36px!important;border-radius:10px!important;white-space:nowrap;box-shadow:0 3px 10px rgba(50,100,75,.06)}.calendar-day.drag-over{background:#e8f7ef!important;box-shadow:inset 0 0 0 2px #69b892}.month-event[draggable="true"]{cursor:grab}.month-event[draggable="true"]:active{cursor:grabbing}@media(max-width:700px){.monthly-add-row{justify-content:stretch}.monthly-add-row .add-event-button{width:100%!important}}
+
+
+
+/* =========================================================
+   RESPONSIVIDADE FLUIDA DO CALENDÁRIO MENSAL
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .monthly-page,
+  .monthly-container,
+  .calendar,
+  .monthly-calendar {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .monthly-page {
+    padding-left: clamp(8px, 2vw, 16px) !important;
+    padding-right: clamp(8px, 2vw, 16px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar-grid,
+  .month-grid {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .calendar-day {
+    min-width: 0 !important;
+  }
+
+  .monthly-add-row {
+    width: 100% !important;
+  }
+
+  .monthly-add-row .add-event-button {
+    max-width: 100% !important;
+  }
+
+  .event-modal {
+    width: min(620px, calc(100vw - 20px)) !important;
+    max-height: calc(100vh - 20px) !important;
+  }
+}
+
+/* =========================================================
+   QA — PLANNER MENSAL E MODAL RESPONSIVOS
+   ========================================================= */
+.monthly-title h1,
+.monthly-title p,
+.monthly-actions strong,
+.week-header > div,
+.notes-heading h2,
+.notes-heading small {
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+.monthly-title p { white-space:normal; line-height:1.4; }
+@media (max-width:900px) {
+  .monthly-title h1 { font-size:clamp(24px,6vw,32px); line-height:1.15; }
+  .monthly-title p { font-size:11px; }
+}
+@media (max-width:700px) {
+  .monthly-page { overflow:hidden; }
+  .monthly-heading { min-width:0; }
+  .monthly-title { min-width:0; }
+  .monthly-title p { max-width:100%; }
+  .modal-backdrop { align-items:flex-start!important; overflow-y:auto!important; padding:10px!important; box-sizing:border-box!important; }
+  .event-modal { width:min(620px,100%)!important; max-height:calc(100dvh - 20px)!important; margin:auto 0!important; overflow-y:auto!important; box-sizing:border-box!important; }
+}
+
+/* FINAL — cabeçalho mensal */
+@media (max-width:1100px){
+ .monthly-heading{min-height:0!important;padding:0 8px 10px!important;margin-bottom:12px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+ .monthly-title{width:100%!important;min-width:0!important}
+ .monthly-title h1{max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.15!important}
+ .monthly-title p{width:100%!important;max-width:720px!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.4!important}
+ .monthly-actions{position:static!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;justify-content:center!important;flex-wrap:nowrap!important;margin-top:10px!important;box-sizing:border-box!important}
+ .monthly-actions strong{min-width:0!important;white-space:nowrap!important}
+}
+
+/* =========================================================
+   CORREÇÃO DEFINITIVA — CABEÇALHO MENSAL EM NOTEBOOK/MEIA TELA
+   ========================================================= */
+@media (max-width:1300px) {
+  .monthly-heading {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    min-height:0 !important;
+    height:auto !important;
+    padding:0 12px 14px !important;
+    margin-bottom:14px !important;
+    gap:10px !important;
+    box-sizing:border-box !important;
+  }
+
+  .monthly-title {
+    position:static !important;
+    width:100% !important;
+    max-width:900px !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+
+  .monthly-title h1 {
+    margin:5px 0 !important;
+    max-width:100% !important;
+    white-space:normal !important;
+    overflow-wrap:break-word !important;
+    word-break:normal !important;
+    line-height:1.12 !important;
+  }
+
+  .monthly-title p {
+    display:block !important;
+    width:100% !important;
+    max-width:760px !important;
+    margin:0 auto !important;
+    white-space:normal !important;
+    overflow-wrap:break-word !important;
+    word-break:normal !important;
+    line-height:1.4 !important;
+  }
+
+  .monthly-actions {
+    position:static !important;
+    inset:auto !important;
+    transform:none !important;
+    width:auto !important;
+    max-width:100% !important;
+    height:auto !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex-wrap:nowrap !important;
+    gap:9px !important;
+    margin:0 auto !important;
+    box-sizing:border-box !important;
+  }
+
+  .monthly-actions strong {
+    min-width:125px !important;
+    white-space:nowrap !important;
+    text-align:center !important;
+  }
+}
+
+@media (max-width:700px) {
+  .monthly-title h1 {
+    font-size:clamp(24px,7vw,32px) !important;
+  }
+
+  .monthly-title p {
+    max-width:330px !important;
+  }
+
+  .monthly-actions {
+    width:100% !important;
+  }
+
+  .monthly-actions strong {
+    min-width:0 !important;
+    max-width:180px !important;
+  }
+}
+
+
+/* QA FINAL — modal mensal acima da grade e utilizável no celular */
+.modal-backdrop { z-index:10000 !important; padding:clamp(8px,3vw,24px)!important; overflow-y:auto!important; }
+.event-modal { position:relative; z-index:10001; max-height:calc(100dvh - 16px)!important; overflow-y:auto!important; box-sizing:border-box; }
+@media(max-width:700px){
+  .modal-backdrop{align-items:flex-start!important}
+  .event-modal{width:min(620px,100%)!important;max-height:calc(100dvh - 16px)!important;margin:0 auto!important;padding:16px!important}
+  .event-form{grid-template-columns:1fr!important}
+  .event-form label.full-field{grid-column:auto!important}
+}
+
+/* =========================================================
+   RESPONSIVIDADE FINAL — AGENDA MENSAL
+   ========================================================= */
+.monthly-page {
+  width: 100% !important;
+  max-width: 1400px !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+}
+
+.monthly-heading,
+.monthly-title,
+.monthly-actions,
+.calendar-card,
+.calendar-grid,
+.calendar-day,
+.monthly-notes {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.calendar-grid {
+  overflow: hidden !important;
+}
+
+.calendar-day,
+.month-event,
+.event-info {
+  min-width: 0 !important;
+}
+
+.month-event strong {
+  overflow-wrap: anywhere !important;
+}
+
+@media (max-width: 900px) {
+  .monthly-heading {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+
+  .monthly-actions {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .monthly-add-row {
+    width: 100% !important;
+  }
+
+  .add-event-button {
+    width: 100% !important;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .monthly-page {
+    padding-inline: 2px !important;
+  }
+
+  .monthly-heading h1 {
+    font-size: clamp(24px, 8vw, 32px) !important;
+    line-height: 1.05 !important;
+  }
+
+  .monthly-heading p {
+    font-size: 11px !important;
+  }
+
+  .monthly-actions {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) 40px !important;
+    gap: 6px !important;
+  }
+
+  .monthly-actions .today-button {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+  }
+
+  .monthly-actions strong {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    text-align: center !important;
+    min-width: 0 !important;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .week-header {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .calendar-day {
+    min-height: 120px !important;
+    padding: 8px !important;
+  }
+
+  .monthly-notes textarea {
+    min-height: 150px !important;
+    width: 100% !important;
+  }
+
+  .event-modal {
+    width: 100% !important;
+    max-height: calc(100dvh - 16px) !important;
+    overflow-y: auto !important;
+  }
+
+  .event-form {
+    grid-template-columns: 1fr !important;
+  }
+
+  .event-form .full-field {
+    grid-column: auto !important;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .modal-footer > * {
+    min-width: 0 !important;
+  }
+}
+/* =========================================================
+   OCUPAR TODA A ÁREA DISPONÍVEL EM NOTEBOOK / MEIA TELA
+   ========================================================= */
+@media (min-width: 701px) and (max-width: 1700px) {
+  .monthly-page {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .monthly-heading,
+  .monthly-add-row,
+  .calendar-card,
+  .monthly-notes {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .calendar-card {
+    min-width: 0 !important;
+  }
+}
+
+/* =========================================================
+   CALENDÁRIO MENSAL — CELULAR
+   Mantém os 7 dias da semana em uma única linha.
+   A grade pode ser rolada horizontalmente, sem quebrar
+   DOM 7-colunas em 2 colunas.
+   ========================================================= */
+@media (max-width: 600px) {
+  .calendar-card {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .calendar-card .week-header {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(92px, 1fr)) !important;
+    min-width: 644px !important;
+    width: 644px !important;
+  }
+
+  .calendar-card .calendar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(92px, 1fr)) !important;
+    min-width: 644px !important;
+    width: 644px !important;
+    overflow: visible !important;
+  }
+
+  .calendar-card .calendar-day {
+    min-width: 92px !important;
+    min-height: 120px !important;
+  }
+}
+
+/* Seta delicada para voltar */
+.monthly-page {
+  position: relative;
+}
+
+.page-back-button {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #789089;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 28px;
+  cursor: pointer;
+  opacity: .72;
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+.page-back-button:hover {
+  opacity: 1;
+  transform: translateX(-2px);
+}
+
+@media (max-width: 600px) {
+  .page-back-button {
+    top: 8px;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    font-size: 20px;
+  }
+}

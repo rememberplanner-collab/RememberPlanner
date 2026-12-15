@@ -1,0 +1,173 @@
+<div class="medications-page">
+  <header class="medications-hero">
+    <div>
+      <span class="eyebrow"><mat-icon>medication</mat-icon> CUIDADOS</span>
+      <h1>Medicamentos</h1>
+      <p>Organize suas doses e escolha como quer ser lembrada.</p>
+    </div>
+    <div class="medications-hero-actions">
+      <button type="button" class="emergency-contact-action" (click)="openEmergencyContactSettings()">
+        <mat-icon>contact_emergency</mat-icon><span>Contato de emergência</span>
+      </button>
+      <button type="button" class="primary-action" (click)="openNew()"><mat-icon>add</mat-icon><span>Novo medicamento</span></button>
+    </div>
+  </header>
+
+  @if (error) { <div class="status error"><mat-icon>error_outline</mat-icon><span>{{ error }}</span></div> }
+
+  <section class="medication-panel">
+    <div class="panel-head">
+      <div><span class="kicker">HOJE</span><h2>Seus horários</h2></div>
+      <span class="count">{{ items.length }} {{ items.length === 1 ? 'medicamento' : 'medicamentos' }}</span>
+    </div>
+
+    @if (loading) {
+      <div class="empty-state"><mat-icon>hourglass_top</mat-icon><span>Carregando...</span></div>
+    } @else {
+      <div class="medication-list">
+        @for (item of items; track item.id) {
+          <article class="medication-card">
+            <span class="dose-toggle" aria-hidden="true">
+              <span class="med-icon"><mat-icon>medication</mat-icon></span>
+            </span>
+            <div class="med-main">
+              <strong>{{ item.name }}</strong>
+              <small>{{ item.dosage || 'Dosagem não informada' }} · {{ item.quantity || 'Dose não informada' }}</small>
+            </div>
+            <span class="med-time">{{ formatTime(item.time) }}</span>
+            <div class="card-actions">
+              <button type="button" (click)="edit(item)" aria-label="Editar"><mat-icon>edit</mat-icon></button>
+              <button type="button" (click)="delete(item)" aria-label="Apagar"><mat-icon>delete_outline</mat-icon></button>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <span class="empty-icon"><mat-icon>medication</mat-icon></span>
+            <strong>Nenhum medicamento cadastrado</strong>
+            <small>Adicione seus horários para acompanhar as doses pelo Diário.</small>
+            <button type="button" class="empty-action" (click)="openNew()"><mat-icon>add</mat-icon> Adicionar medicamento</button>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <div class="med-tip"><mat-icon>notifications_active</mat-icon> As notificações do navegador dependem deste aparelho. Configure alertas automáticos pelo WhatsApp em “Contato de emergência”.</div>
+
+  @if (emergencyContactModalOpen) {
+    <div class="modal-backdrop" (click)="closeEmergencyContactSettings()">
+      <section class="med-modal emergency-contact-modal" role="dialog" aria-modal="true" aria-labelledby="emergency-contact-title" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close" (click)="closeEmergencyContactSettings()" [disabled]="emergencyContactSaving" aria-label="Fechar">×</button>
+        <span class="modal-kicker">SEGURANÇA</span>
+        <h2 id="emergency-contact-title">Contato de emergência</h2>
+        <p>Os avisos serão genéricos: dose não confirmada ou compromisso importante próximo, sem informar nomes de remédios.</p>
+
+        @if (!emergencyContactLoaded) {
+          <div class="emergency-provider-status" role="status">
+            {{ emergencyContactLoading ? 'Carregando configurações do contato…' : emergencyContactLoadError }}
+            @if (!emergencyContactLoading) {
+              <button type="button" class="emergency-retry" (click)="retryEmergencyContactLoad()">Tentar novamente</button>
+            }
+          </div>
+        }
+
+        @if (emergencyContactLoaded && !emergencyContact.whatsappConfigured) {
+          <div class="emergency-provider-status" role="status">
+            O envio automático está aguardando a configuração segura da WhatsApp Cloud API no servidor. Seus dados ficam salvos, mas nenhuma mensagem será enviada até a integração estar pronta.
+          </div>
+        } @else if (emergencyContactLoaded) {
+          <div class="emergency-provider-status ready" role="status">
+            Credenciais da WhatsApp Cloud API encontradas. O envio também depende de um modelo genérico aprovado pela Meta.
+          </div>
+        }
+
+        <div class="form-grid emergency-contact-form">
+          <label><span>Nome do contato</span><input [(ngModel)]="emergencyContact.contactName" maxlength="120" placeholder="Nome"></label>
+          <label><span>WhatsApp com código do país</span><input [(ngModel)]="emergencyContact.phoneE164" type="tel" autocomplete="tel" placeholder="+55 11 99999-9999"></label>
+          <label><span>Avisar se a dose não for marcada (minutos)</span><input [(ngModel)]="emergencyContact.medicationLateMinutes" type="number" min="5" max="240" step="5"></label>
+          <label><span>Avisar antes de compromisso inadiável (minutos)</span><input [(ngModel)]="emergencyContact.urgentReminderMinutes" type="number" min="5" max="1440" step="5"></label>
+          <label class="full emergency-checkbox">
+            <input [(ngModel)]="emergencyContact.enabled" type="checkbox">
+            <span>Ativar os avisos automáticos quando a integração estiver configurada</span>
+          </label>
+          <label class="full emergency-checkbox">
+            <input [(ngModel)]="emergencyContact.consent" type="checkbox">
+            <span>Confirmo que este contato autorizou receber esses avisos.</span>
+          </label>
+        </div>
+
+        @if (emergencyContactError) {
+          <div class="modal-error"><mat-icon>error_outline</mat-icon><span>{{ emergencyContactError }}</span></div>
+        }
+        <div class="modal-actions emergency-contact-actions">
+          @if (emergencyContact.contactName || emergencyContact.phoneE164) {
+            <button type="button" class="emergency-remove" [disabled]="!emergencyContactLoaded || emergencyContactSaving" (click)="deleteEmergencyContactSettings()">Remover contato</button>
+          }
+          <button type="button" class="modal-cancel" [disabled]="emergencyContactSaving" (click)="closeEmergencyContactSettings()">Cancelar</button>
+          <button type="button" class="modal-save" [disabled]="!emergencyContactLoaded || emergencyContactSaving" (click)="saveEmergencyContactSettings()">{{ emergencyContactSaving ? 'Salvando…' : 'Salvar contato' }}</button>
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (modalOpen) {
+    <div class="modal-backdrop" (click)="closeModal()">
+      <section class="med-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close" (click)="closeModal()">×</button>
+        <span class="modal-kicker">NOVO CUIDADO</span>
+        <h2>{{ form.id ? 'Editar medicamento' : 'Cadastrar medicamento' }}</h2>
+        <p>Você pode preencher os dados ou fotografar a receita para sugerir informações.</p>
+
+        <label class="recipe-upload">
+          <input type="file" accept="image/*" capture="environment" (change)="onRecipeSelected($event)" [disabled]="readingRecipe">
+          <span class="recipe-icon">📷</span>
+          <span><strong>{{ readingRecipe ? 'Lendo receita…' : 'Fotografar / escolher receita' }}</strong><small>O texto será lido e usado apenas como sugestão.</small></span>
+        </label>
+        @if (recipeImage) { <img class="recipe-preview" [src]="recipeImage" alt="Prévia da receita"> }
+        @if (ocrMessage) { <div class="ocr-message">{{ ocrMessage }}</div> }
+        @if (recipeSuggestions[recipeSuggestionIndex] && !recipeSuggestions[recipeSuggestionIndex].time) {
+          <div class="recipe-time-note">A receita informa um intervalo, mas não define a hora da primeira dose. Escolha o horário antes de salvar.</div>
+        }
+        @if (recipeSuggestions.length > 1) {
+          <div class="recipe-items" aria-live="polite">
+            <strong>Itens encontrados ({{ recipeSuggestionIndex + 1 }}/{{ recipeSuggestions.length }})</strong>
+            <ol>
+              @for (suggestion of recipeSuggestions; track $index; let i = $index) {
+                <li [class.current]="i === recipeSuggestionIndex" [class.saved]="i < recipeSuggestionIndex">
+                  <span>{{ i + 1 }}. {{ suggestion.name }} {{ suggestion.dosage }}</span>
+                  <small>{{ i < recipeSuggestionIndex ? 'Salvo' : i === recipeSuggestionIndex ? 'Em revisão' : 'Pendente' }}</small>
+                </li>
+              }
+            </ol>
+          </div>
+        }
+
+        <div class="form-grid">
+          <label><span>Medicamento *</span><input [(ngModel)]="form.name" placeholder="Ex.: Amoxicilina"></label>
+          <label><span>Dosagem</span><input [(ngModel)]="form.dosage" placeholder="Ex.: 500 mg"></label>
+          <label><span>Quantidade por dose</span><input [(ngModel)]="form.quantity" placeholder="Ex.: 1 comprimido"></label>
+          <label><span>Frequência</span><input [(ngModel)]="form.frequency" placeholder="Ex.: A cada 8 horas"></label>
+          <label><span>Horário da primeira/próxima dose *</span><input type="time" [(ngModel)]="form.time"></label>
+          <label><span>Início</span><input type="date" [(ngModel)]="form.startDate"></label>
+          <label><span>Término</span><input type="date" [(ngModel)]="form.endDate"></label>
+          <label class="full"><span>Observações</span><textarea [(ngModel)]="form.notes" placeholder="Ex.: tomar após comer"></textarea></label>
+          <label class="full"><span>Como quero ser lembrada</span>
+            <select [(ngModel)]="form.notificationType">
+              <option value="browser">🔔 Alarme / notificação do Planner</option>
+              <option value="whatsapp">💬 Mensagem no WhatsApp</option>
+              <option value="call">📞 Ligação normal</option>
+              <option value="whatsapp-call">📲 Ligação pelo WhatsApp</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="safety-note">⚠️ Confira os dados com a receita original antes de confirmar. A leitura da foto pode conter erros.</div>
+        @if (error) { <div class="modal-error"><mat-icon>error_outline</mat-icon><span>{{ error }}</span></div> }
+        <div class="modal-actions">
+          <button type="button" class="modal-cancel" (click)="closeModal()">Cancelar</button>
+          <button type="button" class="modal-save" [disabled]="!form.name.trim() || !form.time || saving" (click)="save()">{{ saving ? 'Salvando…' : recipeSuggestions.length > 1 && recipeSuggestionIndex < recipeSuggestions.length - 1 ? 'Salvar e próximo' : 'Confirmar medicamento' }}</button>
+        </div>
+      </section>
+    </div>
+  }
+</div>

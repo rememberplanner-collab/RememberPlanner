@@ -1,0 +1,89 @@
+<main class="login-page">
+  <section class="login-visual">
+    <div class="login-art-wrap">
+      <img class="login-art" src="/assets/remember-login.png" alt="Ré•Member — seu ally no foco e rotina">
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <span class="eyebrow">BEM-VINDA DE VOLTA</span>
+      <h1>Olá! Vamos continuar?</h1>
+      <p class="intro">Entre na sua conta para continuar cuidando da sua rotina.</p>
+
+      <form (ngSubmit)="submit()">
+        <label>
+          <span>E-mail</span>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            autocomplete="email"
+            placeholder="seuemail@exemplo.com">
+        </label>
+
+        <label>
+          <span>Senha</span>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            autocomplete="current-password"
+            placeholder="Digite sua senha">
+        </label>
+
+        <div class="form-options">
+          <label class="remember-check">
+            <input type="checkbox" name="rememberMe" [(ngModel)]="rememberMe">
+            <span>Continuar conectada</span>
+          </label>
+          <button type="button" class="forgot">Esqueci a senha</button>
+        </div>
+
+        @if (error) {
+          <div class="login-error">{{ error }}</div>
+        }
+
+        <button class="login-button" type="submit" [disabled]="loading">
+          {{ loading ? 'Entrando...' : 'Entrar' }}
+          <span>{{ loading ? '...' : '→' }}</span>
+        </button>
+      </form>
+
+      <div class="login-divider"><span>ou</span></div>
+
+      <div class="google-login-area" aria-label="Login com Google">
+        <div
+          class="google-button-wrap"
+          #googleButton
+          [class.google-rendered]="googleReady"
+          [class.google-pending]="googleReady && googleLoading">
+        </div>
+
+        @if (!googleReady) {
+          <button
+            type="button"
+            class="google-fallback-button"
+            (click)="connectGoogle()"
+            [disabled]="googleLoading">
+            <span class="google-g-mark">G</span>
+            <span>{{ googleLoading ? 'Preparando login do Google...' : googleError ? 'Tentar novamente' : 'Continuar com Google' }}</span>
+          </button>
+        }
+        @if (googleReady && googleLoading) {
+          <small class="google-loading" role="status">Entrando com o Google...</small>
+        }
+        @if (googleError) {
+          <small class="google-error" role="status">{{ googleError }}</small>
+        }
+      </div>
+
+      <p class="signup-text">Ainda não tem uma conta? <button type="button" (click)="goToSignup()">Criar conta</button></p>
+    </div>
+
+    <small class="login-footer">Ré•Member · Sua vida, organizada com mais leveza.</small>
+  </section>
+@if (popupMessage) {
+  <div class="login-popup-backdrop" (click)="closePopup()"><div class="login-popup" role="alertdialog" (click)="$event.stopPropagation()"><div class="login-popup-icon">@if (popupType === 'user') { 👤 } @else if (popupType === 'password') { 🔒 } @else { ⚠️ }</div><h2>{{ popupMessage }}</h2><p>Confira os dados e tente novamente.</p><button type="button" class="popup-button" (click)="closePopup()">Entendi</button></div></div>
+}
+</main>

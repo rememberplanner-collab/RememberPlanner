@@ -1,0 +1,167 @@
+<div class="page">
+  <header class="heading">
+    <div>
+      <span>ORGANIZAÇÃO</span>
+      <h1>Bloco de Notas</h1>
+      <p>Organize suas anotações em pastas do seu jeito.</p>
+    </div>
+    <div class="heading-actions">
+      @if (selectedFolderId) {
+        <button type="button" class="secondary-button" (click)="backToFolders()">← Pastas</button>
+        <!-- A criação de notas acontece somente dentro da área de notas abaixo. -->
+      } @else {
+        <button type="button" (click)="addFolder()">+ Nova pasta</button>
+      }
+    </div>
+  </header>
+
+  @if (!selectedFolderId) {
+    <section class="folders-section">
+      <div class="section-title">
+        <div><span>SEUS ESPAÇOS</span><h2>Pastas</h2></div>
+        @if (uncategorizedCount > 0) { <small>{{ uncategorizedCount }} nota(s) sem pasta</small> }
+      </div>
+      <div class="folder-grid">
+        @for (folder of folders; track trackFolder(folder)) {
+          <div class="folder-card-wrap">
+            <button type="button" class="folder-card" (click)="selectFolder(folder.id)">
+              <div class="folder-icon">📁</div>
+              <div class="folder-info">
+                <strong>{{ folder.name }}</strong>
+                <span>{{ folderCount(folder.id) }} {{ folderCount(folder.id) === 1 ? 'nota' : 'notas' }}</span>
+              </div>
+              <span class="folder-arrow">›</span>
+            </button>
+            @if (!folder.fixed) {
+              <button type="button" class="delete-folder" title="Apagar pasta" aria-label="Apagar pasta" (click)="deleteFolder(folder, $event)">🗑</button>
+            }
+          </div>
+        }
+      </div>
+      <div class="fixed-hint"><span>🔒</span><span><strong>Diário, Compras e Médico</strong> são pastas fixas. Você pode criar e apagar outras pastas quando quiser.</span></div>
+    </section>
+  } @else {
+    <section class="folder-view">
+      <div class="section-title">
+        <div><span>PASTA</span><h2>📁 {{ selectedFolder?.name }}</h2><p>Comece uma nova nota ou abra uma das notas desta pasta.</p></div>
+        <div class="folder-view-actions">
+          @if (selectedFolder && !selectedFolder.fixed) { <button type="button" class="delete-folder-view" (click)="deleteFolder(selectedFolder, $event)">🗑 Apagar pasta</button> }
+          <button type="button" class="new-note-big" (click)="add()">＋ Começar uma nota</button>
+        </div>
+      </div>
+      <div class="notes-grid">
+        @for (note of folderNotes; track trackNote(note)) {
+          <article class="note-card" (click)="openNote(note)" tabindex="0" role="button" (keyup.enter)="openNote(note)">
+            <div class="note-top">
+              <span class="note-icon">📝</span>
+              <div class="note-actions">
+                <button type="button" class="note-action" (click)="openNote(note); $event.stopPropagation()" aria-label="Editar nota">✎</button>
+                <button type="button" class="note-action delete" (click)="requestDeleteNote(note, $event)" aria-label="Excluir nota">🗑</button>
+                <button type="button" class="move-button" (click)="moveNote(note); $event.stopPropagation()">Mover</button>
+              </div>
+            </div>
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.content || 'Nota vazia.' }}</p>
+            <small class="note-open-hint">Clique para abrir a nota inteira</small>
+          </article>
+        } @empty {
+          <article class="empty-note"><div>📝</div><strong>Esta pasta está vazia</strong><span>Comece sua primeira nota aqui.</span><button type="button" (click)="add()">＋ Começar uma nota</button></article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (confirmDeleteFolder) {
+    <div class="modal-backdrop" (click)="cancelDeleteFolder()">
+      <section class="note-modal delete-confirm-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close" (click)="cancelDeleteFolder()" aria-label="Fechar">×</button>
+        <div class="modal-icon delete-modal-icon">🗑️</div>
+        <span class="modal-kicker delete-kicker">EXCLUIR PASTA</span>
+        <h2>Apagar esta pasta?</h2>
+        <p>Você está prestes a apagar a pasta <strong>“{{ confirmDeleteFolder.name }}”</strong>. As notas dela não serão apagadas, apenas ficarão sem pasta.</p>
+        <div class="modal-actions">
+          <button type="button" class="modal-cancel" (click)="cancelDeleteFolder()">Cancelar</button>
+          <button type="button" class="modal-delete" (click)="confirmDelete()">Apagar pasta</button>
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (confirmDeleteNote) {
+    <div class="modal-backdrop" (click)="cancelDeleteNote()">
+      <section class="note-modal delete-confirm-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close" (click)="cancelDeleteNote()" aria-label="Fechar">×</button>
+        <div class="modal-icon delete-modal-icon">🗑️</div>
+        <span class="modal-kicker delete-kicker">EXCLUIR NOTA</span>
+        <h2>Excluir esta nota?</h2>
+        <p>“{{ confirmDeleteNote.title }}” será removida da sua lista de notas. Esta ação não pode ser desfeita.</p>
+        <div class="modal-actions">
+          <button type="button" class="modal-cancel" (click)="cancelDeleteNote()">Cancelar</button>
+          <button type="button" class="modal-delete" (click)="confirmDeleteNoteAction()">Excluir nota</button>
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (modal) {
+    <div class="modal-backdrop">
+      <section class="note-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close" (click)="closeModal()" [disabled]="isSavingNote || isAudioRecording || isStartingAudioRecording" aria-label="Fechar">×</button>
+        <div class="modal-icon">{{ modal === 'folder' ? '📁' : '📝' }}</div>
+        <span class="modal-kicker">{{ modal === 'folder' ? 'NOVA PASTA' : (editingNote ? 'EDITAR NOTA' : 'NOVA NOTA') }}</span>
+        <h2>{{ modal === 'folder' ? 'Criar uma pasta' : (editingNote ? 'Abrir nota' : 'Começar uma nota') }}</h2>
+        <p>{{ modal === 'folder' ? 'Dê um nome para organizar suas notas.' : 'Coloque suas ideias no papel e organize tudo dentro desta pasta.' }}</p>
+        <label class="modal-label" for="note-title">{{ modal === 'folder' ? 'Nome da pasta' : 'Título da nota' }}</label>
+        <input id="note-title" class="modal-input" type="text" [(ngModel)]="modalTitle" (keyup.enter)="saveModal()" [placeholder]="modal === 'folder' ? 'Ex.: Estudos, Trabalho, Pessoal...' : 'Ex.: Ideias para o projeto'" autofocus />
+        @if (modal === 'note') {
+          <label class="modal-label">Áudios da nota</label>
+          <div class="audio-note-tools">
+            <button
+              type="button"
+              class="audio-record-button"
+              [class.recording]="isAudioRecording"
+              [disabled]="isSavingNote || isAudioLoading || isStartingAudioRecording"
+              (click)="toggleAudioRecording()">
+              <span class="audio-record-icon">{{ isAudioRecording ? '■' : '🎙️' }}</span>
+              <span>
+                <strong>{{ isAudioRecording ? 'Parar gravação' : (isStartingAudioRecording ? 'Aguardando microfone…' : 'Gravar áudio') }}</strong>
+                <small>{{ isAudioRecording ? audioDurationLabel : 'Grave várias mensagens; todas ficam salvas junto com a nota' }}</small>
+              </span>
+            </button>
+            @if (isAudioRecording) {
+              <span class="recording-indicator" role="status">
+                <span class="recording-dot" aria-hidden="true"></span>
+                {{ audioDurationLabel }}
+              </span>
+            }
+          </div>
+          @if (isAudioLoading) {
+            <small class="note-status">Carregando áudio salvo…</small>
+          }
+          @for (audio of audioItems; track audio.key; let index = $index) {
+            <div class="audio-preview">
+              <small class="note-status">Áudio {{ index + 1 }}</small>
+              <audio class="audio-player" [src]="audio.previewUrl" controls preload="metadata"></audio>
+              <div class="audio-preview-actions">
+                <small>{{ audio.storedOnServer ? audioStatusLabel : 'Será salvo junto com a nota' }}</small>
+                <button type="button" class="audio-remove-button" [disabled]="isSavingNote || isAudioRecording" (click)="removeAudio(audio)">Remover áudio</button>
+              </div>
+            </div>
+          }
+          @if (audioError) {
+            <small class="note-error">{{ audioError }}</small>
+          }
+          <label class="modal-label" for="note-content">Texto (opcional)</label>
+          <textarea id="note-content" class="modal-textarea" [(ngModel)]="modalContent" placeholder="Escreva um texto para acompanhar o áudio, se quiser."></textarea>
+          @if (saveError) {
+            <small class="note-error">{{ saveError }}</small>
+          }
+        }
+        <div class="modal-actions">
+          <button type="button" class="modal-cancel" [disabled]="isSavingNote || isAudioRecording || isStartingAudioRecording" (click)="closeModal()">Cancelar</button>
+          <button type="button" class="modal-save" [disabled]="!modalTitle.trim() || isSavingNote || isAudioRecording || isStartingAudioRecording" (click)="saveModal()">{{ isSavingNote ? 'Salvando...' : (modal === 'folder' ? 'Criar pasta' : (editingNote ? 'Salvar alterações' : 'Salvar nota')) }}</button>
+        </div>
+      </section>
+    </div>
+  }
+</div>

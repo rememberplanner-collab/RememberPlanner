@@ -1,0 +1,70 @@
+@if (isLoginPage) {
+  <router-outlet></router-outlet>
+} @else {
+  <div class="app-shell" [class.dark-mode]="darkMode">
+    @if (mobileMenuOpen) { <button class="mobile-menu-overlay" type="button" aria-label="Fechar menu" (click)="closeMobileMenu(); sidebarCollapsed = false"></button> }
+    <aside class="sidebar" [class.mobile-open]="mobileMenuOpen" [class.sidebar-collapsed]="sidebarCollapsed">
+      <div class="brand">
+        <div class="brand-copy">
+          <div class="brand-mark"><mat-icon>spa</mat-icon></div>
+          <div><div class="brand-name"><span class="brand-name-blue">Ré</span><span class="brand-name-dot">•</span><span class="brand-name-green">Member</span></div><div class="brand-subtitle">Sua vida, organizada</div></div>
+        </div>
+        <button type="button" class="sidebar-menu-button" [class.open]="mobileMenuOpen || sidebarCollapsed" [attr.aria-label]="mobileMenuOpen || sidebarCollapsed ? 'Fechar menu' : 'Recolher menu'" (click)="toggleMobileMenu()">
+          <mat-icon>{{ mobileMenuOpen || sidebarCollapsed ? 'close' : 'menu' }}</mat-icon>
+        </button>
+      </div>
+      <nav class="navigation">
+        @for(section of navSections;track section.title){
+          <div class="nav-section">
+            @if(section.title){<div class="section-title">{{section.title}}</div>}
+            @for(item of section.items;track item.route){
+              <a class="nav-item" (click)="closeMobileMenu()" [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+                <mat-icon>{{item.icon}}</mat-icon><span>{{item.label}}</span>
+              </a>
+            }
+          </div>
+        }
+      </nav>
+      <div class="sidebar-bottom-actions">
+        <button type="button" class="sidebar-action theme-sidebar-action" (click)="toggleDarkMode()" [attr.aria-label]="darkMode ? 'Ativar modo claro' : 'Ativar modo noite'">
+          <mat-icon>{{ darkMode ? 'light_mode' : 'dark_mode' }}</mat-icon><span>{{ darkMode ? 'Dia' : 'Noite' }}</span>
+        </button>
+        <button type="button" class="sidebar-action" (click)="openScreenPreferences()">
+          <mat-icon>settings</mat-icon><span>Personalizar tela</span>
+        </button>
+        <button type="button" class="sidebar-action logout-action" (click)="logout()">
+          <mat-icon>logout</mat-icon><span>Sair</span>
+        </button>
+      </div>
+      <div class="sidebar-motivation-card">
+        <div class="sidebar-motivation-icon">↗</div>
+        <p>{{ dailyPhrase }}</p>
+        <div class="sidebar-motivation-progress"><span></span></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button type="button" class="mobile-top-menu-button" (click)="toggleMobileMenu()" [class.open]="mobileMenuOpen" aria-label="Abrir menu">
+          <mat-icon>{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+        </button>
+        <div class="search-wrap">
+          <div class="search"><mat-icon>search</mat-icon><input [(ngModel)]="searchText" (keyup.enter)="performSearch()" placeholder="Buscar tarefas, metas, notas..."></div>
+          @if(searchResults.length){
+            <div class="search-results">
+              @for(r of searchResults;track r.title){<a [routerLink]="r.route" (click)="searchResults=[]"><small>{{r.type}}</small><span>{{r.title}}</span></a>}
+            </div>
+          }
+        </div>
+        <div class="top-actions"><button class="icon-button"><mat-icon>notifications_none</mat-icon></button><div class="profile"><div class="avatar">{{ userInitial }}</div><span>Olá, {{ userName }}</span><mat-icon>expand_more</mat-icon></div></div>
+      </header>
+      <section class="page-content">
+        @if (showBackButton) {
+          <button type="button" class="page-back-button" (click)="goBack()" aria-label="Voltar para a página anterior">
+            <mat-icon>chevron_left</mat-icon>
+          </button>
+        }
+        <router-outlet></router-outlet>
+      </section>
+    </main>
+  </div>
+}

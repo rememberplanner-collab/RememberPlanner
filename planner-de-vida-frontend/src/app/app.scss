@@ -1,0 +1,3283 @@
+:host{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em;}
+:host{display:block;min-height:100vh}.app-shell{min-height:100vh;display:flex;background:#f8faf9;color:#26332e}.sidebar{position:fixed;z-index:90;top:0;left:0;width:220px;min-width:220px;height:100vh;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#ffffff 0%,#f8fcfa 100%);border-right:1px solid #e4ebe7;padding:18px 12px 16px}.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 22px}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#e2f3eb;color:#29956e;font-size:21px}.brand-name{font-size:18px;font-weight:800;letter-spacing:-.025em}.brand-subtitle{margin-top:2px;color:#8a9691;font-size:10px}.navigation{flex:0 0 auto}.nav-section{margin-bottom:18px}.section-title{padding:0 11px 8px;color:#9aa39f;font-size:9px;letter-spacing:.05em;font-weight:600}.nav-item,.settings-link{display:flex;align-items:center;gap:12px;min-height:38px;padding:0 11px;border-radius:10px;color:#52615b;text-decoration:none;font-size:13px}.nav-item mat-icon,.settings-link mat-icon{width:18px;height:18px;font-size:18px}.nav-item:hover,.settings-link:hover{background:#f2f7f4}.nav-item.active{background:#35a477;color:#fff;font-weight:700;box-shadow:0 5px 14px rgba(53,164,119,.18)}.settings-link{margin-top:auto}.main-area{min-width:0;flex:1;margin-left:220px}.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#fff;border-bottom:1px solid #edf0ef}.search-wrap{position:relative;width:min(430px,50vw)}.search{width:100%;height:38px;display:flex;align-items:center;gap:8px;padding:0 13px;border-radius:20px;background:#f5f7f6}.search mat-icon{color:#87928e;font-size:19px}.search input{width:100%;border:0;outline:0;background:transparent;color:#3e4b46;font-size:12px}.top-actions,.profile{display:flex;align-items:center}.top-actions{gap:20px}.icon-button{border:0;background:transparent;cursor:pointer;color:#56645f}.profile{gap:8px;color:#44514c;font-size:12px}.profile mat-icon{font-size:17px}.avatar{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#dcefe6;color:#277252;font-weight:700}.page-content{min-height:calc(100vh - 64px);padding:22px 20px 36px}@media(min-width:701px) and (max-width:1100px){.sidebar{width:190px;min-width:190px}.main-area{margin-left:190px}}
+@media(max-width:800px){.sidebar{width:175px;min-width:175px}.main-area{margin-left:0}.topbar{padding:0 16px}.page-content{padding:22px 18px}}
+.search-results{position:absolute;z-index:20;top:45px;left:0;right:0;background:#fff;border:1px solid #e5ebe8;border-radius:12px;box-shadow:0 10px 25px rgba(30,50,40,.1);padding:6px}.search-results a{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:8px;text-decoration:none;color:#35423d}.search-results a:hover{background:#f2f7f4}.search-results small{color:#79a18f;font-size:9px}.search-results span{font-size:12px}
+
+.agenda-container {
+  width: 50%;
+  max-width: 800px;
+}
+
+/* Botão de modo noite */
+.theme-toggle {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #e2e8e5;
+  border-radius: 18px;
+  background: #f5f8f6;
+  color: #52615b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+.theme-toggle:hover {
+  background: #eaf2ee;
+  transform: translateY(-1px);
+}
+.theme-toggle mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+/* Modo noite */
+:host-context(.dark-mode) .app-shell {
+  background: #151918;
+  color: #e7eeeb;
+}
+:host-context(.dark-mode) .sidebar,
+:host-context(.dark-mode) .topbar {
+  background: #1d2321;
+  border-color: #303936;
+}
+:host-context(.dark-mode) .brand-name,
+:host-context(.dark-mode) .profile {
+  color: #edf4f1;
+}
+:host-context(.dark-mode) .brand-subtitle,
+:host-context(.dark-mode) .section-title {
+  color: #8d9a95;
+}
+:host-context(.dark-mode) .nav-item,
+:host-context(.dark-mode) .settings-link {
+  color: #b9c5c0;
+}
+:host-context(.dark-mode) .nav-item:hover,
+:host-context(.dark-mode) .settings-link:hover {
+  background: #27302d;
+}
+:host-context(.dark-mode) .nav-item.active {
+  background: #244438;
+  color: #9ee0bf;
+}
+:host-context(.dark-mode) .search {
+  background: #28302d;
+}
+:host-context(.dark-mode) .search input {
+  color: #edf4f1;
+}
+:host-context(.dark-mode) .search-results {
+  background: #202724;
+  border-color: #37413d;
+}
+:host-context(.dark-mode) .search-results a {
+  color: #e0e8e4;
+}
+:host-context(.dark-mode) .search-results a:hover {
+  background: #2b3430;
+}
+:host-context(.dark-mode) .theme-toggle {
+  background: #2a322f;
+  border-color: #414b47;
+  color: #e8f1ed;
+}
+:host-context(.dark-mode) .theme-toggle:hover {
+  background: #34403b;
+}
+:host-context(.dark-mode) .icon-button {
+  color: #c2cdc8;
+}
+:host-context(.dark-mode) .avatar {
+  background: #315746;
+  color: #b8ecd2;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE — CELULAR E TABLET
+   ========================================================= */
+.mobile-menu-button { display: none; }
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 82px;
+    min-width: 82px;
+    padding: 14px 8px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 2px 4px 18px;
+  }
+
+  .brand-copy,
+  .brand-subtitle,
+  .section-title,
+  .nav-item span:not(.material-icons),
+  .settings-link span:not(.material-icons) {
+    display: none;
+  }
+
+  .nav-item,
+  .settings-link {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .page-content {
+    padding: 22px 20px 34px;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    width: min(285px, 82vw);
+    min-width: 0;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 18px 14px;
+    background: #fff;
+    border-right: 1px solid #e8ecea;
+    border-bottom: 0;
+    transform: translateX(-105%);
+    transition: transform .24s ease, box-shadow .24s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 12px 0 35px rgba(30, 45, 38, .16);
+  }
+
+  .mobile-menu-overlay {
+    position: fixed;
+    z-index: 90;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(20, 28, 25, .38);
+    cursor: pointer;
+  }
+
+  .mobile-menu-button {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #e1e8e4;
+    border-radius: 10px;
+    background: #f5f8f6;
+    color: #40504a;
+    cursor: pointer;
+  }
+
+  .mobile-menu-button mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+
+  .mobile-menu-button.open {
+    background: #e5f2ec;
+    border-color: #b9dccc;
+    color: #236f51;
+  }
+
+  .brand {
+    justify-content: flex-start;
+    padding: 2px 10px 24px;
+  }
+
+  .brand-copy,
+  .brand-subtitle,
+  .section-title,
+  .nav-item span,
+  .settings-link span {
+    display: block;
+  }
+
+   .navigation {
+    display: block;
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .nav-section {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    padding: 0 11px 8px;
+  }
+
+  .nav-item,
+  .settings-link {
+    justify-content: flex-start;
+    min-height: 42px;
+    padding: 0 11px;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .settings-link {
+    margin-top: auto;
+  }
+
+  .main-area {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topbar {
+    min-height: 58px;
+    height: auto;
+    padding: 9px 12px;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .search-wrap {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .search {
+    height: 38px;
+  }
+
+  .top-actions {
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .theme-toggle span {
+    display: none;
+  }
+
+  .profile {
+    gap: 4px;
+  }
+
+  .profile > span,
+  .profile > mat-icon {
+    display: none;
+  }
+
+  .page-content {
+    width: 100%;
+    min-height: calc(100vh - 58px);
+    padding: 18px 12px 28px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .search-results {
+    left: 0;
+    right: 0;
+  }
+
+  /* Conteúdos largos passam a rolar dentro da página, sem quebrar o celular. */
+  .page-content > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-copy {
+    display: none;
+  }
+
+  .brand {
+    padding: 4px 6px;
+  }
+
+  .nav-item,
+  .settings-link {
+    padding: 0 8px;
+  }
+
+  .topbar {
+    padding: 8px;
+  }
+
+  .page-content {
+    padding: 14px 8px 24px;
+  }
+
+  .top-actions .icon-button {
+    display: none;
+  }
+}
+
+/* Modo noite — borda da navegação responsiva */
+:host-context(.dark-mode) .sidebar {
+  border-color: #3b4440;
+}
+
+
+/* Menu lateral recolhível também no desktop */
+@media (min-width: 701px) {
+  .mobile-menu-button {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #e1e8e4;
+    border-radius: 10px;
+    background: #f5f8f6;
+    color: #40504a;
+    cursor: pointer;
+  }
+
+  .topbar {
+    gap: 12px;
+  }
+
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+    overflow: hidden;
+    transition: width .24s ease, min-width .24s ease, padding .24s ease;
+  }
+
+  .sidebar.sidebar-collapsed {
+    width: 72px;
+    min-width: 72px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .sidebar.sidebar-collapsed .brand {
+    justify-content: center;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .sidebar.sidebar-collapsed .brand > div:last-child,
+  .sidebar.sidebar-collapsed .section-title,
+  .sidebar.sidebar-collapsed .nav-item span,
+  .sidebar.sidebar-collapsed .settings-link span {
+    display: none;
+  }
+
+  .sidebar.sidebar-collapsed .nav-item,
+  .sidebar.sidebar-collapsed .settings-link {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  :host-context(.dark-mode) .mobile-menu-button {
+    background: #2a322f;
+    border-color: #414b47;
+    color: #e8f1ed;
+  }
+}
+
+
+/* Ações fixas no rodapé do menu lateral */
+.sidebar-bottom-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #edf1ef;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-action {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #52615b;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar-action:hover { background: #f2f7f4; }
+.sidebar-action mat-icon { width: 18px; height: 18px; font-size: 18px; }
+
+@media (min-width: 701px) {
+  .sidebar-bottom-actions { margin-top: auto; }
+  .sidebar.sidebar-collapsed .sidebar-bottom-actions { align-items: center; }
+  .sidebar.sidebar-collapsed .sidebar-action { justify-content: center; padding-left: 0; padding-right: 0; }
+  .sidebar.sidebar-collapsed .sidebar-action span { display: none; }
+}
+
+@media (max-width: 700px) {
+  .sidebar-bottom-actions { margin-top: auto; }
+}
+
+:host-context(.dark-mode) .sidebar-bottom-actions { border-color: #303936; }
+:host-context(.dark-mode) .sidebar-action { color: #b9c5c0; }
+:host-context(.dark-mode) .sidebar-action:hover { background: #27302d; }
+
+
+/* Ações inferiores do menu lateral */
+.sidebar-bottom-actions {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 0;
+  gap: 3px;
+}
+.sidebar-action {
+  min-height: 42px;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sidebar-action:first-child {
+  background: #f1f7f4;
+}
+.sidebar-action:hover {
+  background: #e7f3ed;
+}
+.sidebar-action mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+.sidebar-action span { white-space: nowrap; }
+
+/* Botão do menu dentro do cabeçalho do menu lateral */
+.brand {
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand-copy {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sidebar-menu-button {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e1e8e4;
+  border-radius: 10px;
+  background: #f5f8f6;
+  color: #40504a;
+  cursor: pointer;
+}
+.sidebar-menu-button:hover,
+.sidebar-menu-button.open {
+  background: #e5f2ec;
+  border-color: #b9dccc;
+  color: #236f51;
+}
+.sidebar-menu-button mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+/* O menu fica sempre com o botão acessível quando recolhido */
+@media (min-width: 701px) {
+  .sidebar.sidebar-collapsed .brand-copy {
+    display: none;
+  }
+  .sidebar.sidebar-collapsed .brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .sidebar.sidebar-collapsed .sidebar-menu-button {
+    margin: 0 auto;
+  }
+}
+
+/* No celular, o botão continua no topo do menu aberto */
+@media (max-width: 700px) {
+  .sidebar-menu-button {
+    display: inline-grid;
+  }
+}
+
+
+/* Aproxima as ações finais do bloco de navegação */
+@media (min-width: 701px) {
+  .sidebar .sidebar-bottom-actions {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 700px) {
+  .sidebar .sidebar-bottom-actions {
+    margin-top: 28px;
+  }
+}
+
+
+/* Refinamento visual do menu */
+.sidebar-menu-button {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 11px;
+  background: #35a477;
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(53,164,119,.20);
+}
+.sidebar-menu-button mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+.sidebar-menu-button:hover {
+  background: #2e936b;
+  transform: translateY(-1px);
+}
+
+
+/* Cartão motivacional no final do menu */
+.sidebar-motivation-card {
+  margin: 8px 4px 0;
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f0f8f4 0%, #e8f5ef 100%);
+  color: #567067;
+}
+.sidebar-motivation-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 7px;
+  border-radius: 50%;
+  background: #d8eee4;
+  color: #319a72;
+  font-size: 14px;
+  font-weight: 800;
+}
+.sidebar-motivation-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.sidebar-motivation-progress {
+  height: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #d5e9e0;
+}
+.sidebar-motivation-progress span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: #3aaa7e;
+}
+:host-context(.dark-mode) .sidebar-motivation-card {
+  background: #25312d;
+  color: #c0d0c9;
+}
+:host-context(.dark-mode) .sidebar-motivation-icon {
+  background: #30483f;
+  color: #72c49f;
+}
+:host-context(.dark-mode) .sidebar-motivation-progress {
+  background: #394b45;
+}
+
+
+/* Modo Noite — paleta refinada e consistente */
+:host-context(.dark-mode) .app-shell {
+  background: #171b1a;
+  color: #edf3f0;
+}
+:host-context(.dark-mode) .sidebar,
+:host-context(.dark-mode) .topbar {
+  background: #202624;
+  border-color: #343d39;
+}
+:host-context(.dark-mode) .main-area,
+:host-context(.dark-mode) .page-content {
+  background: #171b1a;
+}
+:host-context(.dark-mode) .nav-item.active {
+  background: #2f8f69;
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(47,143,105,.20);
+}
+:host-context(.dark-mode) .sidebar-action:first-child {
+  background: #29332f;
+  color: #e7efeb;
+}
+:host-context(.dark-mode) .sidebar-action:hover {
+  background: #303b36;
+}
+:host-context(.dark-mode) .sidebar-menu-button,
+:host-context(.dark-mode) .sidebar-menu-button:hover,
+:host-context(.dark-mode) .sidebar-menu-button.open {
+  background: #2f8f69;
+  border-color: #3ba77c;
+  color: #fff;
+}
+:host-context(.dark-mode) .sidebar-motivation-card {
+  background: linear-gradient(145deg, #263a32 0%, #213029 100%);
+  border: 1px solid #344d42;
+  color: #d1e2da;
+}
+:host-context(.dark-mode) .sidebar-motivation-icon {
+  background: #315746;
+  color: #82d1ad;
+}
+:host-context(.dark-mode) .sidebar-motivation-progress {
+  background: #3b5048;
+}
+:host-context(.dark-mode) .sidebar-motivation-progress span {
+  background: #52b889;
+}
+:host-context(.dark-mode) .profile {
+  color: #edf3f0;
+}
+
+
+.brand-name-blue { color: #5798bd; }
+.brand-name-dot { color: #f1c64e; margin: 0 1px; }
+.brand-name-green { color: #4f9f83; }
+.logout-action { color: #b76c5b !important; }
+.logout-action:hover { background: #fff1ed !important; }
+
+
+/* =========================================================
+   MENU — ajuste final de proporção e leitura
+   ========================================================= */
+.brand-name {
+  white-space: nowrap;
+  line-height: 1;
+}
+.brand-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.brand-copy > div:last-child {
+  min-width: 0;
+}
+.sidebar-menu-button {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.sidebar-menu-button mat-icon {
+  width: 19px;
+  height: 19px;
+  font-size: 19px;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: min(255px, 86vw);
+    padding: 16px 12px 14px;
+  }
+
+  .brand {
+    padding: 2px 6px 20px;
+    gap: 8px;
+  }
+
+  .brand-copy {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    flex: 0 0 32px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    letter-spacing: -.03em;
+  }
+
+  .brand-subtitle {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .sidebar-menu-button {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .navigation {
+    flex: 0 0 auto;
+  }
+
+  .nav-section {
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    padding: 0 10px 6px;
+    font-size: 8px;
+  }
+
+  .nav-item {
+    min-height: 39px;
+    padding: 0 10px;
+    gap: 11px;
+    font-size: 12px;
+  }
+
+  .nav-item mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    flex: 0 0 18px;
+  }
+
+  .sidebar-bottom-actions {
+    margin-top: 18px !important;
+    gap: 2px;
+  }
+
+  .sidebar-action {
+    min-height: 39px;
+    padding: 0 10px;
+    gap: 11px;
+    font-size: 12px;
+  }
+
+  .sidebar-action mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+
+  .sidebar-motivation-card {
+    margin: 8px 2px 0;
+    padding: 12px 12px 10px;
+  }
+
+  .sidebar-motivation-card p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sidebar {
+    width: 242px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-subtitle {
+    font-size: 8px;
+  }
+}
+
+
+/* =========================================================
+   MENU — correção final para telas estreitas
+   ========================================================= */
+@media (max-width: 700px) {
+  .sidebar {
+    width: min(270px, 90vw);
+    padding: 14px 10px 12px;
+  }
+
+  .brand {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2px 5px 18px;
+    gap: 7px;
+  }
+
+  .brand-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .brand-copy > div:last-child {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+  }
+
+  .brand-subtitle {
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+  }
+
+  .sidebar-menu-button {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    box-shadow: 0 4px 11px rgba(53,164,119,.16);
+  }
+
+  .sidebar-menu-button mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+
+  .navigation {
+    width: 100%;
+  }
+
+  .nav-section {
+    margin-bottom: 11px;
+  }
+
+  .section-title {
+    padding: 0 9px 5px;
+    font-size: 8px;
+    letter-spacing: .08em;
+  }
+
+  .nav-item {
+    min-height: 38px;
+    padding: 0 9px;
+    gap: 10px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .nav-item mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+
+  .sidebar-bottom-actions {
+    margin-top: 12px !important;
+    padding-top: 6px;
+    gap: 2px;
+  }
+
+  .sidebar-action {
+    min-height: 38px;
+    padding: 0 9px;
+    gap: 10px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .sidebar-action mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+
+  .sidebar-motivation-card {
+    margin: 7px 1px 0;
+    padding: 11px 11px 9px;
+    border-radius: 13px;
+  }
+
+  .sidebar-motivation-icon {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .sidebar-motivation-card p {
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+
+  .sidebar-motivation-progress {
+    margin-top: 8px;
+  }
+}
+
+
+/* =========================================================
+   MENU — acabamento visual final
+   ========================================================= */
+@media (min-width: 901px) {
+  .sidebar {
+    width: 210px !important;
+    min-width: 210px !important;
+    padding: 16px 10px 14px !important;
+    box-sizing: border-box;
+  }
+
+  .main-area {
+    margin-left: 210px !important;
+  }
+
+  .brand {
+    padding: 2px 7px 20px !important;
+    gap: 8px !important;
+  }
+
+  .brand-copy {
+    gap: 8px !important;
+  }
+
+  .brand-mark {
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
+    border-radius: 10px !important;
+  }
+
+  .brand-name {
+    font-size: 16px !important;
+  }
+
+  .brand-subtitle {
+    margin-top: 3px !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+
+  .sidebar-menu-button {
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+    border-radius: 10px !important;
+  }
+
+  .navigation {
+    width: 100%;
+  }
+
+  .nav-section {
+    margin-bottom: 14px !important;
+  }
+
+  .section-title {
+    padding: 0 9px 6px !important;
+    font-size: 8px !important;
+    letter-spacing: .09em !important;
+  }
+
+  .nav-item {
+    min-height: 39px !important;
+    padding: 0 9px !important;
+    gap: 10px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+  }
+
+  .nav-item mat-icon {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    font-size: 18px !important;
+  }
+
+  .nav-item.active {
+    box-shadow: 0 5px 14px rgba(53,164,119,.15) !important;
+  }
+
+  .sidebar-bottom-actions {
+    margin-top: 20px !important;
+    padding-top: 0 !important;
+    gap: 2px !important;
+  }
+
+  .sidebar-action {
+    min-height: 39px !important;
+    padding: 0 9px !important;
+    gap: 10px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+  }
+
+  .sidebar-action mat-icon {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    font-size: 18px !important;
+  }
+
+  .sidebar-action:first-child {
+    background: #f1f7f4 !important;
+  }
+
+  .sidebar-motivation-card {
+    margin: 8px 1px 0 !important;
+    padding: 12px 12px 10px !important;
+    border-radius: 13px !important;
+  }
+
+  .sidebar-motivation-card p {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  .sidebar-motivation-progress {
+    margin-top: 8px !important;
+  }
+}
+
+
+/* BOTÃO DO MENU NO TOPO — celular */
+.mobile-top-menu-button {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .mobile-top-menu-button {
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border: 1px solid #dfe9e4 !important;
+    border-radius: 10px !important;
+    background: #35a477 !important;
+    color: #fff !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(53,164,119,.16) !important;
+  }
+
+  .mobile-top-menu-button mat-icon {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 20px !important;
+  }
+
+  .mobile-top-menu-button.open {
+    background: #2e936b !important;
+  }
+
+  .topbar .search-wrap {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .topbar .top-actions {
+    flex: 0 0 auto !important;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-top-menu-button {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .topbar .search {
+    padding: 0 9px !important;
+  }
+}
+
+
+/* =========================================================
+   MENU COMPACTO — NOTEBOOK / JANELA REDUZIDA
+   Mantém apenas os ícones e devolve o espaço ao conteúdo.
+   ========================================================= */
+@media (min-width: 701px) and (max-width: 900px) {
+  .sidebar {
+    width: 72px !important;
+    min-width: 72px !important;
+    padding: 14px 8px !important;
+  }
+
+  .main-area {
+    width: calc(100% - 72px) !important;
+    margin-left: 72px !important;
+    min-width: 0 !important;
+  }
+
+  .brand {
+    justify-content: center !important;
+    padding: 2px 4px 18px !important;
+  }
+
+  .brand-copy {
+    display: none !important;
+  }
+
+  .sidebar-menu-button {
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+    margin: 0 auto !important;
+  }
+
+  .section-title,
+  .nav-item span,
+  .sidebar-action span,
+  .sidebar-motivation-card {
+    display: none !important;
+  }
+
+  .nav-item,
+  .sidebar-action {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .nav-item {
+    min-height: 39px !important;
+  }
+
+  .sidebar-bottom-actions {
+    margin-top: 20px !important;
+  }
+}
+
+
+
+/* =========================================================
+   RESPONSIVIDADE GLOBAL — FLUIDA
+   A interface se adapta à largura disponível, sem depender
+   de uma resolução específica.
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app-shell,
+.main-area,
+.page-content {
+  max-width: 100%;
+}
+
+@media (min-width: 1201px) {
+  .sidebar {
+    width: 220px !important;
+    min-width: 220px !important;
+  }
+
+  .sidebar.sidebar-collapsed {
+    width: 72px !important;
+    min-width: 72px !important;
+  }
+
+  .main-area {
+    margin-left: 220px !important;
+    width: calc(100% - 220px) !important;
+  }
+
+  .sidebar.sidebar-collapsed + .main-area {
+    margin-left: 72px !important;
+    width: calc(100% - 72px) !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .sidebar {
+    width: 82px !important;
+    min-width: 82px !important;
+    padding: 14px 8px !important;
+  }
+
+  .sidebar .brand-copy,
+  .sidebar .section-title,
+  .sidebar .nav-item span,
+  .sidebar .settings-link span,
+  .sidebar .sidebar-action span,
+  .sidebar .sidebar-motivation-card {
+    display: none !important;
+  }
+
+  .sidebar .brand {
+    justify-content: center !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+
+  .sidebar .nav-item,
+  .sidebar .settings-link,
+  .sidebar .sidebar-action {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .main-area,
+  .sidebar.sidebar-collapsed + .main-area {
+    margin-left: 82px !important;
+    width: calc(100% - 82px) !important;
+  }
+
+  .topbar {
+    padding: 0 clamp(12px, 2.5vw, 28px) !important;
+  }
+
+  .page-content {
+    padding: clamp(14px, 2vw, 24px) clamp(10px, 2vw, 24px) 32px !important;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .main-area,
+  .sidebar.sidebar-collapsed + .main-area {
+    margin-left: 72px !important;
+    width: calc(100% - 72px) !important;
+  }
+
+  .page-content {
+    padding: 14px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .main-area,
+  .sidebar.sidebar-collapsed + .main-area {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .page-content {
+    padding-left: clamp(8px, 3vw, 14px) !important;
+    padding-right: clamp(8px, 3vw, 14px) !important;
+  }
+}
+
+/* Elementos longos nunca estouram a viewport. */
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    flex-wrap: nowrap !important;
+  }
+
+  .search-wrap {
+    min-width: 0 !important;
+  }
+
+  .search input {
+    min-width: 0 !important;
+  }
+
+  .profile {
+    flex: 0 0 auto !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+  }
+
+  .search {
+    gap: 5px !important;
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+  }
+
+  .search input {
+    font-size: 11px !important;
+  }
+
+  .page-content {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE REAL — SHELL DA APLICAÇÃO
+   Corrige a quebra da meia-tela/notebook sem alterar o
+   comportamento da tela cheia ou do celular.
+   ========================================================= */
+
+html, body, app-root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-shell,
+.main-area,
+.page-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  /* Nesta faixa o menu vira uma barra compacta de ícones.
+     O conteúdo ganha toda a largura restante. */
+  .sidebar {
+    width: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
+    padding: 14px 7px !important;
+    overflow-x: hidden !important;
+    transition: width .22s ease, min-width .22s ease, max-width .22s ease, padding .22s ease !important;
+  }
+
+  .main-area {
+    width: calc(100% - 72px) !important;
+    max-width: calc(100% - 72px) !important;
+    margin-left: 72px !important;
+    min-width: 0 !important;
+    transition: width .22s ease, margin-left .22s ease !important;
+  }
+
+  /* Na meia-tela, o primeiro clique no menu expande os nomes.
+     O segundo clique volta para a barra compacta. */
+  .sidebar:not(.sidebar-collapsed) {
+    width: 210px !important;
+    min-width: 210px !important;
+    max-width: 210px !important;
+    padding: 14px 10px !important;
+    overflow-x: hidden !important;
+  }
+
+  .sidebar:not(.sidebar-collapsed) + .main-area {
+    width: calc(100% - 210px) !important;
+    max-width: calc(100% - 210px) !important;
+    margin-left: 210px !important;
+  }
+
+  .sidebar:not(.sidebar-collapsed) .brand {
+    justify-content:space-between !important;
+    padding:2px 8px 18px !important;
+  }
+
+  .sidebar:not(.sidebar-collapsed) .brand-copy,
+  .sidebar:not(.sidebar-collapsed) .section-title,
+  .sidebar:not(.sidebar-collapsed) .nav-item span,
+  .sidebar:not(.sidebar-collapsed) .sidebar-action span,
+  .sidebar:not(.sidebar-collapsed) .sidebar-motivation-card {
+    display: block !important;
+  }
+
+  .sidebar:not(.sidebar-collapsed) .nav-item,
+  .sidebar:not(.sidebar-collapsed) .sidebar-action {
+    justify-content:flex-start !important;
+    padding-left:10px !important;
+    padding-right:10px !important;
+    gap:12px !important;
+  }
+
+  .brand {
+    justify-content: center !important;
+    padding: 2px 0 18px !important;
+    width: 100% !important;
+  }
+
+  .brand-copy {
+    display: none !important;
+  }
+
+  .sidebar-menu-button {
+    margin: 0 auto !important;
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px !important;
+  }
+
+  .section-title,
+  .nav-item span,
+  .settings-link span,
+  .sidebar-action span,
+  .sidebar-motivation-card {
+    display: none !important;
+  }
+
+  .nav-section {
+    margin-bottom: 10px !important;
+  }
+
+  .nav-item,
+  .settings-link,
+  .sidebar-action {
+    width: 100% !important;
+    min-height: 42px !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .nav-item mat-icon,
+  .settings-link mat-icon,
+  .sidebar-action mat-icon {
+    margin: 0 !important;
+  }
+
+  .sidebar-bottom-actions {
+    margin-top: auto !important;
+    padding-top: 8px !important;
+  }
+
+  .topbar {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px clamp(12px, 2vw, 24px) !important;
+    box-sizing: border-box !important;
+  }
+
+  .search-wrap {
+    min-width: 0 !important;
+    width: min(430px, 55vw) !important;
+  }
+
+  .page-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: clamp(14px, 2vw, 22px) !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Nada pode criar uma segunda largura fixa dentro do conteúdo. */
+  .page-content > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (min-width: 1101px) {
+  .main-area {
+    width: calc(100% - 210px);
+    max-width: calc(100% - 210px);
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .main-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .page-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+}
+
+
+/* =========================================================
+   MENU MOBILE — PROPORÇÃO FINAL
+   O menu é um painel, não deve ocupar metade/quase toda a tela.
+   ========================================================= */
+@media (max-width: 700px) {
+  .sidebar {
+    width: min(245px, 78vw) !important;
+    max-width: 245px !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-menu-overlay {
+    background: rgba(20, 28, 25, .30) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .sidebar {
+    width: min(228px, 82vw) !important;
+    max-width: 228px !important;
+  }
+}
+
+
+/* =========================================================
+   MENU MOBILE — AJUSTE FINAL DE PROPORÇÃO
+   O painel acompanha a largura da viewport sem dominar a tela.
+   ========================================================= */
+@media (max-width: 700px) {
+  .sidebar {
+    width: min(220px, 64vw) !important;
+    max-width: 220px !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .sidebar {
+    width: min(205px, 68vw) !important;
+    max-width: 205px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .sidebar {
+    width: min(190px, 72vw) !important;
+    max-width: 190px !important;
+  }
+}
+
+
+/* =========================================================
+   MENU MOBILE — ÍCONES FECHADO / ÍCONES + NOMES ABERTO
+   O @max900px esconde os textos por especificidade. Quando o
+   painel mobile estiver aberto, todos os nomes devem reaparecer.
+   ========================================================= */
+@media (max-width: 700px) {
+  .sidebar.mobile-open .brand-copy,
+  .sidebar.mobile-open .section-title,
+  .sidebar.mobile-open .nav-item span,
+  .sidebar.mobile-open .settings-link span,
+  .sidebar.mobile-open .sidebar-action span,
+  .sidebar.mobile-open .sidebar-motivation-card {
+    display: block !important;
+  }
+
+  .sidebar.mobile-open .brand-copy {
+    display: flex !important;
+  }
+
+  .sidebar.mobile-open .section-title {
+    display: block !important;
+  }
+
+  .sidebar.mobile-open .nav-item,
+  .sidebar.mobile-open .sidebar-action {
+    justify-content: flex-start !important;
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+    gap: 10px !important;
+  }
+
+  .sidebar.mobile-open .nav-item span,
+  .sidebar.mobile-open .sidebar-action span {
+    white-space: nowrap !important;
+  }
+
+  .sidebar.mobile-open .nav-item mat-icon,
+  .sidebar.mobile-open .sidebar-action mat-icon {
+    flex: 0 0 18px !important;
+  }
+}
+
+
+/* =========================================================
+   NOTEBOOK / MEIA TELA — MENU ABERTO MOSTRA OS NOMES
+   Fechado: somente ícones para preservar espaço.
+   Aberto: expande o painel e mostra todos os textos.
+   ========================================================= */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .sidebar.mobile-open {
+    width: 220px !important;
+    min-width: 220px !important;
+    max-width: 220px !important;
+    padding: 16px 10px 14px !important;
+    overflow-x: hidden !important;
+    z-index: 120 !important;
+  }
+
+  .sidebar.mobile-open .brand {
+    justify-content: space-between !important;
+    padding: 2px 7px 20px !important;
+    gap: 8px !important;
+  }
+
+  .sidebar.mobile-open .brand-copy {
+    display: flex !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+
+  .sidebar.mobile-open .brand-copy > div:last-child {
+    display: block !important;
+  }
+
+  .sidebar.mobile-open .section-title,
+  .sidebar.mobile-open .nav-item span,
+  .sidebar.mobile-open .sidebar-action span,
+  .sidebar.mobile-open .sidebar-motivation-card {
+    display: block !important;
+  }
+
+  .sidebar.mobile-open .section-title {
+    padding: 0 9px 6px !important;
+    font-size: 8px !important;
+  }
+
+  .sidebar.mobile-open .nav-item,
+  .sidebar.mobile-open .sidebar-action {
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-height: 39px !important;
+    padding: 0 9px !important;
+    gap: 10px !important;
+  }
+
+  .sidebar.mobile-open .nav-item mat-icon,
+  .sidebar.mobile-open .sidebar-action mat-icon {
+    flex: 0 0 18px !important;
+  }
+
+  .sidebar.mobile-open .sidebar-bottom-actions {
+    align-items: stretch !important;
+  }
+
+  .sidebar.mobile-open .sidebar-motivation-card {
+    margin: 8px 1px 0 !important;
+    padding: 12px !important;
+  }
+
+  .main-area {
+    transition: margin-left .24s ease, width .24s ease !important;
+  }
+
+  .main-area:has(+ *) {
+    min-width: 0 !important;
+  }
+
+  .sidebar.mobile-open ~ .main-area {
+    margin-left: 220px !important;
+    width: calc(100% - 220px) !important;
+  }
+}
+
+/* =========================================================
+   QA — MENU FECHADO / FRASE DO DIA
+   ========================================================= */
+@media (max-width:1100px) {
+  .sidebar:not(.mobile-open) .sidebar-motivation-card {
+    display:none!important;
+  }
+}
+@media (max-width:700px) {
+  .sidebar.mobile-open .sidebar-motivation-card {
+    width:100%!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  .sidebar.mobile-open .sidebar-motivation-card * {
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+  }
+}
+
+
+/* =========================================================
+   QA FINAL — NOTEBOOK / MEIA TELA
+   O menu aberto vira uma camada sobre o conteúdo.
+   Assim ele mostra os nomes sem esmagar o planner.
+   Fechado = 72px de ícones.
+   ========================================================= */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .sidebar {
+    width: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
+    padding: 14px 7px !important;
+    box-sizing: border-box !important;
+    z-index: 120 !important;
+  }
+
+  .sidebar:not(.mobile-open) {
+    box-shadow: none !important;
+  }
+
+  .sidebar.mobile-open {
+    width: min(220px, 78vw) !important;
+    min-width: min(220px, 78vw) !important;
+    max-width: min(220px, 78vw) !important;
+    padding: 16px 10px 14px !important;
+    box-shadow: 12px 0 30px rgba(30,45,38,.14) !important;
+  }
+
+  /* O conteúdo NÃO encolhe quando o menu abre. */
+  .main-area,
+  .sidebar.sidebar-collapsed ~ .main-area,
+  .sidebar.mobile-open ~ .main-area,
+  .sidebar:not(.mobile-open) ~ .main-area {
+    margin-left: 72px !important;
+    width: calc(100% - 72px) !important;
+    max-width: calc(100% - 72px) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .sidebar.mobile-open ~ .main-area {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Mantém os nomes visíveis somente enquanto o painel está aberto. */
+  .sidebar:not(.mobile-open) .brand-copy,
+  .sidebar:not(.mobile-open) .section-title,
+  .sidebar:not(.mobile-open) .nav-item span,
+  .sidebar:not(.mobile-open) .settings-link span,
+  .sidebar:not(.mobile-open) .sidebar-action span,
+  .sidebar:not(.mobile-open) .sidebar-motivation-card {
+    display: none !important;
+  }
+
+  .sidebar.mobile-open .brand-copy {
+    display: flex !important;
+  }
+
+  .sidebar.mobile-open .section-title,
+  .sidebar.mobile-open .nav-item span,
+  .sidebar.mobile-open .settings-link span,
+  .sidebar.mobile-open .sidebar-action span,
+  .sidebar.mobile-open .sidebar-motivation-card {
+    display: block !important;
+  }
+
+  .sidebar.mobile-open .nav-item,
+  .sidebar.mobile-open .settings-link,
+  .sidebar.mobile-open .sidebar-action {
+    justify-content: flex-start !important;
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+    gap: 10px !important;
+  }
+}
+
+
+/* =========================================================
+   QA FINAL — MENU RESPONSIVO
+   Fechado = ícones. Aberto = nomes completos.
+   O menu aberto sobrepõe o conteúdo em vez de esmagá-lo.
+   ========================================================= */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .sidebar {
+    width: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
+    padding: 14px 7px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  .sidebar.mobile-open {
+    width: min(230px, 78vw) !important;
+    min-width: min(230px, 78vw) !important;
+    max-width: min(230px, 78vw) !important;
+    padding: 14px 10px !important;
+    overflow-x: hidden !important;
+    z-index: 1000 !important;
+    box-shadow: 12px 0 30px rgba(30,45,38,.16) !important;
+  }
+
+  .sidebar:not(.mobile-open) .brand-copy,
+  .sidebar:not(.mobile-open) .section-title,
+  .sidebar:not(.mobile-open) .nav-item span,
+  .sidebar:not(.mobile-open) .sidebar-action span,
+  .sidebar:not(.mobile-open) .sidebar-motivation-card {
+    display: none !important;
+  }
+
+  .sidebar.mobile-open .brand-copy {
+    display: flex !important;
+  }
+
+  .sidebar.mobile-open .section-title,
+  .sidebar.mobile-open .nav-item span,
+  .sidebar.mobile-open .sidebar-action span,
+  .sidebar.mobile-open .sidebar-motivation-card {
+    display: block !important;
+  }
+
+  .sidebar.mobile-open .nav-item,
+  .sidebar.mobile-open .sidebar-action {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    padding: 0 10px !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  .sidebar.mobile-open .nav-item span,
+  .sidebar.mobile-open .sidebar-action span {
+    white-space: nowrap !important;
+  }
+
+  .sidebar.mobile-open .sidebar-menu-button {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+  }
+
+  /* O conteúdo permanece com a largura normal; o menu aberto fica por cima. */
+  .main-area,
+  .sidebar.mobile-open ~ .main-area,
+  .sidebar.sidebar-collapsed ~ .main-area {
+    margin-left: 72px !important;
+    width: calc(100% - 72px) !important;
+    max-width: calc(100% - 72px) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-menu-overlay {
+    z-index: 900 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar.mobile-open {
+    z-index: 1000 !important;
+  }
+
+  .mobile-menu-overlay {
+    z-index: 900 !important;
+  }
+}
+
+
+/* =========================================================
+   PATCH RESPONSIVO FINAL — SHELL
+   Fechado = 72px de ícones em notebook/meia tela.
+   Aberto = painel sobreposto, sem esmagar a página.
+   ========================================================= */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .app-shell > .sidebar:not(.mobile-open) {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
+    padding: 14px 7px !important;
+    box-sizing: border-box !important;
+    z-index: 1200 !important;
+  }
+
+  .app-shell > .sidebar:not(.mobile-open) .brand {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 2px 0 18px !important;
+  }
+
+  .app-shell > .sidebar:not(.mobile-open) .brand-copy,
+  .app-shell > .sidebar:not(.mobile-open) .section-title,
+  .app-shell > .sidebar:not(.mobile-open) .nav-item span,
+  .app-shell > .sidebar:not(.mobile-open) .settings-link span,
+  .app-shell > .sidebar:not(.mobile-open) .sidebar-action span,
+  .app-shell > .sidebar:not(.mobile-open) .sidebar-motivation-card {
+    display: none !important;
+  }
+
+  .app-shell > .sidebar:not(.mobile-open) .nav-item,
+  .app-shell > .sidebar:not(.mobile-open) .settings-link,
+  .app-shell > .sidebar:not(.mobile-open) .sidebar-action {
+    width: 100% !important;
+    min-height: 42px !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .app-shell > .main-area {
+    margin-left: 72px !important;
+    width: calc(100% - 72px) !important;
+    max-width: calc(100% - 72px) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .app-shell > .sidebar.mobile-open {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: min(230px, 78vw) !important;
+    min-width: min(230px, 78vw) !important;
+    max-width: min(230px, 78vw) !important;
+    z-index: 1300 !important;
+    box-shadow: 12px 0 30px rgba(30,45,38,.16) !important;
+  }
+
+  .app-shell > .sidebar.mobile-open ~ .main-area {
+    margin-left: 72px !important;
+    width: calc(100% - 72px) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell > .main-area {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .app-shell > .sidebar {
+    box-sizing: border-box !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVIDADE GLOBAL — TODAS AS TELAS
+   Regras finais para evitar conteúdo espremido, overflow
+   horizontal acidental e cabeçalhos quebrados.
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app-shell,
+.main-area,
+.page-content {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.page-content {
+  width: 100% !important;
+  overflow-x: hidden;
+}
+
+@media (max-width: 1200px) {
+  .page-content {
+    padding-left: clamp(12px, 2vw, 24px) !important;
+    padding-right: clamp(12px, 2vw, 24px) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-content {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .topbar {
+    min-width: 0 !important;
+  }
+
+  .topbar .search-box,
+  .topbar input {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Menu: nunca deixa o conteúdo da página ser esmagado. */
+@media (min-width: 701px) and (max-width: 1200px) {
+  .app-shell > .main-area {
+    margin-left: 72px !important;
+    width: calc(100% - 72px) !important;
+    max-width: calc(100% - 72px) !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell > .main-area {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+/* =========================================================
+   ACABAMENTO FINAL — MODO NOITE + VOLTAR
+   ========================================================= */
+.page-back-button {
+  width: 28px;
+  height: 28px;
+  margin: -4px 0 8px 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #78908a;
+  cursor: pointer;
+  opacity: .62;
+  transition: background .18s ease, color .18s ease, opacity .18s ease;
+}
+.page-back-button:hover {
+  background: rgba(79,159,131,.08);
+  color: #4f9f83;
+  opacity: 1;
+}
+.page-back-button mat-icon {
+  width: 19px;
+  height: 19px;
+  font-size: 19px;
+}
+
+html.dark-mode .page-content {
+  background: #151b19 !important;
+  color: #e7efeb !important;
+}
+
+html.dark-mode .page-back-button {
+  color: #9aaba3 !important;
+}
+html.dark-mode .page-back-button:hover {
+  background: rgba(104,185,148,.12) !important;
+  color: #8bc8a9 !important;
+}
+
+html.dark-mode .main-area,
+html.dark-mode .page-content {
+  border-color: #303936 !important;
+}
+
+@media (max-width: 700px) {
+  .page-back-button {
+    margin: 0 0 7px 0;
+  }
+}
+
+/* =========================================================
+   MODO NOITE — APLICAÇÃO GLOBAL
+   O tema é aplicado no <html>; estas regras globais garantem
+   que o shell não fique em modo claro enquanto o conteúdo está escuro.
+   ========================================================= */
+html.dark-mode .app-shell,
+html.dark-mode .main-area,
+html.dark-mode .page-content {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .sidebar,
+html.dark-mode .topbar {
+  background: #202624 !important;
+  color: #eaf1ed !important;
+  border-color: #343d39 !important;
+}
+
+html.dark-mode .topbar {
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) !important;
+}
+
+html.dark-mode .search {
+  background: #29322f !important;
+  border-color: #3e4b45 !important;
+}
+
+html.dark-mode .search input {
+  background: transparent !important;
+  color: #eef4f1 !important;
+}
+
+html.dark-mode .search input::placeholder {
+  color: #93a39b !important;
+}
+
+html.dark-mode .top-actions,
+html.dark-mode .profile {
+  color: #dce7e1 !important;
+}
+
+html.dark-mode .avatar {
+  background: #d8eee4 !important;
+  color: #2f8f69 !important;
+}
+
+html.dark-mode .nav-item,
+html.dark-mode .sidebar-action,
+html.dark-mode .section-title {
+  color: #aebbb5 !important;
+}
+
+html.dark-mode .nav-item:hover,
+html.dark-mode .sidebar-action:hover {
+  background: #2c3732 !important;
+  color: #e8f0ec !important;
+}
+
+html.dark-mode .nav-item.active {
+  background: #2f8f69 !important;
+  color: #fff !important;
+}
+
+html.dark-mode .sidebar-action.theme-sidebar-action {
+  background: #29332f !important;
+  color: #dce7e1 !important;
+}
+
+html.dark-mode .sidebar-menu-button,
+html.dark-mode .sidebar-menu-button:hover,
+html.dark-mode .sidebar-menu-button.open {
+  background: #2f8f69 !important;
+  border-color: #3ba77c !important;
+  color: #fff !important;
+}
+
+html.dark-mode .brand-subtitle {
+  color: #8fa19a !important;
+}
+
+html.dark-mode .brand-name-blue {
+  color: #6ca9c9 !important;
+}
+
+html.dark-mode .brand-name-green {
+  color: #68b996 !important;
+}
+
+html.dark-mode .brand-name-dot {
+  color: #e5c65a !important;
+}
+
+html.dark-mode .page-back-button {
+  color: #9eb0a8 !important;
+}
+
+html.dark-mode .page-back-button:hover {
+  background: rgba(104,185,148,.12) !important;
+  color: #8bc8a9 !important;
+}
+
+/* Menu aberto no celular/notebook continua sendo um painel escuro. */
+html.dark-mode .sidebar.mobile-open {
+  background: #202624 !important;
+  color: #eaf1ed !important;
+}
+
+/* =========================================================
+   DARK MODE — PATCH DEFINITIVO PARA O SHELL
+   Garante o tema também quando a classe dark-mode está no <html>.
+   ========================================================= */
+html.dark-mode .app-shell > .sidebar,
+html.dark-mode .app-shell > .sidebar.mobile-open,
+html.dark-mode .app-shell > .main-area,
+html.dark-mode .app-shell > .main-area > .topbar {
+  background: #202624 !important;
+  color: #eaf1ed !important;
+  border-color: #343d39 !important;
+}
+
+html.dark-mode .app-shell > .sidebar {
+  box-shadow: inset -1px 0 0 #343d39 !important;
+}
+
+html.dark-mode .app-shell > .sidebar .navigation,
+html.dark-mode .app-shell > .sidebar .sidebar-bottom-actions,
+html.dark-mode .app-shell > .sidebar .sidebar-motivation-card {
+  background: transparent !important;
+}
+
+html.dark-mode .app-shell > .sidebar .nav-item,
+html.dark-mode .app-shell > .sidebar .sidebar-action,
+html.dark-mode .app-shell > .sidebar .section-title {
+  color: #aebbb5 !important;
+}
+
+html.dark-mode .app-shell > .sidebar .nav-item:hover,
+html.dark-mode .app-shell > .sidebar .sidebar-action:hover {
+  background: #2c3732 !important;
+  color: #eef5f1 !important;
+}
+
+html.dark-mode .app-shell > .sidebar .nav-item.active {
+  background: #2f8f69 !important;
+  color: #ffffff !important;
+}
+
+html.dark-mode .app-shell > .sidebar .sidebar-motivation-card {
+  background: #20382f !important;
+  border-color: #35594b !important;
+  color: #e8f2ed !important;
+}
+
+html.dark-mode .app-shell > .sidebar .sidebar-motivation-card * {
+  color: inherit !important;
+}
+
+html.dark-mode .app-shell > .main-area > .topbar {
+  background: #202624 !important;
+}
+
+/* =========================================================
+   MODO NOITE — SHELL SEM ÁREAS BRANCAS
+   ========================================================= */
+html.dark-mode,
+html.dark-mode body {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .app-shell,
+html.dark-mode .main-area,
+html.dark-mode .page-content {
+  background: #151b19 !important;
+}
+
+html.dark-mode .sidebar,
+html.dark-mode .sidebar.mobile-open {
+  background: #151b19 !important;
+  border-right: 1px solid #303a35 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .sidebar .navigation,
+html.dark-mode .sidebar .sidebar-bottom-actions {
+  background: transparent !important;
+}
+
+html.dark-mode .sidebar .nav-item,
+html.dark-mode .sidebar .sidebar-action,
+html.dark-mode .sidebar .section-title {
+  background: transparent !important;
+  color: #aebbb5 !important;
+}
+
+html.dark-mode .sidebar .nav-item.active {
+  background: #2f8f69 !important;
+  color: #ffffff !important;
+}
+
+html.dark-mode .sidebar .sidebar-motivation-card {
+  background: #20382f !important;
+  border: 1px solid #35594b !important;
+  color: #e8f2ed !important;
+}
+
+html.dark-mode .topbar {
+  background: #151b19 !important;
+  border-bottom: 1px solid #303a35 !important;
+}
+
+/* =========================================================
+   CORREÇÃO FINAL — TEMA NOITE E MENU
+   ========================================================= */
+html.dark-mode body,
+html.dark-mode .app-shell,
+html.dark-mode .main-area,
+html.dark-mode .page-content {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .app-shell > .sidebar,
+html.dark-mode .app-shell > .sidebar.mobile-open {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+  border-right: 1px solid #303a35 !important;
+  box-shadow: none !important;
+}
+
+html.dark-mode .app-shell > .main-area > .topbar {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+  border-bottom: 1px solid #303a35 !important;
+}
+
+html.dark-mode .app-shell > .main-area > .page-content {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .sidebar .brand,
+html.dark-mode .sidebar .navigation,
+html.dark-mode .sidebar .nav-section,
+html.dark-mode .sidebar .sidebar-bottom-actions {
+  background: transparent !important;
+}
+
+html.dark-mode .sidebar .nav-item,
+html.dark-mode .sidebar .sidebar-action {
+  color: #aebbb5 !important;
+  background: transparent !important;
+}
+
+html.dark-mode .sidebar .nav-item:hover,
+html.dark-mode .sidebar .sidebar-action:hover {
+  background: #27312d !important;
+  color: #eef5f1 !important;
+}
+
+html.dark-mode .sidebar .nav-item.active {
+  background: #2f8f69 !important;
+  color: #fff !important;
+}
+
+html.dark-mode .sidebar .theme-sidebar-action {
+  background: #202925 !important;
+  color: #c9d8d1 !important;
+}
+
+html.dark-mode .sidebar .sidebar-motivation-card {
+  background: #20382f !important;
+  border: 1px solid #35594b !important;
+  color: #e8f2ed !important;
+}
+
+html.dark-mode .sidebar-menu-button,
+html.dark-mode .mobile-top-menu-button {
+  background: #2f8f69 !important;
+  color: #fff !important;
+  border-color: #3ba77c !important;
+}
+
+html.dark-mode .search {
+  background: #202925 !important;
+  border-color: #36443d !important;
+}
+
+html.dark-mode .search input {
+  color: #eef5f1 !important;
+}
+
+html.dark-mode .profile,
+html.dark-mode .top-actions {
+  color: #dce7e1 !important;
+}
+
+html.dark-mode .mobile-menu-overlay {
+  background: rgba(0,0,0,.48) !important;
+}
+
+/* =========================================================
+   CORREÇÃO DEFINITIVA — MENU SEM BRANCO NO MODO NOITE
+   O tema também fica no próprio app-shell para garantir que
+   o menu receba o tema mesmo em qualquer viewport.
+   ========================================================= */
+.app-shell.dark-mode,
+.app-shell.dark-mode .main-area,
+.app-shell.dark-mode .page-content {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+.app-shell.dark-mode > .sidebar,
+.app-shell.dark-mode > .sidebar.mobile-open {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+  border-right: 1px solid #303a35 !important;
+  box-shadow: none !important;
+}
+
+.app-shell.dark-mode > .main-area > .topbar {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+  border-bottom: 1px solid #303a35 !important;
+}
+
+.app-shell.dark-mode .brand-name,
+.app-shell.dark-mode .brand-subtitle,
+.app-shell.dark-mode .section-title,
+.app-shell.dark-mode .nav-item,
+.app-shell.dark-mode .sidebar-action,
+.app-shell.dark-mode .profile {
+  color: #dce7e1 !important;
+}
+
+.app-shell.dark-mode .section-title {
+  color: #81918a !important;
+}
+
+.app-shell.dark-mode .nav-item:hover,
+.app-shell.dark-mode .sidebar-action:hover {
+  background: #27312d !important;
+  color: #eef5f1 !important;
+}
+
+.app-shell.dark-mode .nav-item.active {
+  background: #2f8f69 !important;
+  color: #ffffff !important;
+}
+
+.app-shell.dark-mode .sidebar-action.theme-sidebar-action {
+  background: #202925 !important;
+  color: #dce7e1 !important;
+}
+
+.app-shell.dark-mode .sidebar-motivation-card {
+  background: #20382f !important;
+  border: 1px solid #35594b !important;
+  color: #e8f2ed !important;
+}
+
+.app-shell.dark-mode .sidebar-menu-button,
+.app-shell.dark-mode .mobile-top-menu-button {
+  background: #2f8f69 !important;
+  color: #ffffff !important;
+  border-color: #3ba77c !important;
+}
+
+.app-shell.dark-mode .search {
+  background: #202925 !important;
+  border-color: #36443d !important;
+}
+
+.app-shell.dark-mode .search input {
+  color: #eef5f1 !important;
+}
+
+/* =========================================================
+   FIX REAL — MENU NO MODO NOITE
+   O sidebar precisa ficar escuro independentemente de onde
+   a classe dark-mode foi aplicada (html, body ou shell).
+   ========================================================= */
+html.dark-mode .app-shell .sidebar,
+body.dark-mode .app-shell .sidebar,
+.dark-mode .app-shell .sidebar,
+.app-shell.dark-mode .sidebar,
+html.dark-mode .app-shell > .sidebar.mobile-open,
+body.dark-mode .app-shell > .sidebar.mobile-open {
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+  border-right: 1px solid #303a35 !important;
+  box-shadow: none !important;
+}
+
+html.dark-mode .app-shell .sidebar .brand,
+html.dark-mode .app-shell .sidebar .navigation,
+html.dark-mode .app-shell .sidebar .nav-section,
+html.dark-mode .app-shell .sidebar .sidebar-bottom-actions,
+body.dark-mode .app-shell .sidebar .brand,
+body.dark-mode .app-shell .sidebar .navigation,
+body.dark-mode .app-shell .sidebar .nav-section,
+body.dark-mode .app-shell .sidebar .sidebar-bottom-actions {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+html.dark-mode .app-shell .sidebar .nav-item,
+html.dark-mode .app-shell .sidebar .settings-link,
+html.dark-mode .app-shell .sidebar .sidebar-action,
+body.dark-mode .app-shell .sidebar .nav-item,
+body.dark-mode .app-shell .sidebar .settings-link,
+body.dark-mode .app-shell .sidebar .sidebar-action {
+  background: transparent !important;
+  color: #aebbb5 !important;
+  border-color: transparent !important;
+}
+
+html.dark-mode .app-shell .sidebar .nav-item.active,
+body.dark-mode .app-shell .sidebar .nav-item.active {
+  background: #2f8f69 !important;
+  color: #ffffff !important;
+}
+
+html.dark-mode .app-shell .sidebar .theme-sidebar-action,
+body.dark-mode .app-shell .sidebar .theme-sidebar-action {
+  background: #202925 !important;
+  color: #dce7e1 !important;
+}
+
+html.dark-mode .app-shell .sidebar .sidebar-motivation-card,
+body.dark-mode .app-shell .sidebar .sidebar-motivation-card {
+  background: #20382f !important;
+  color: #e8f2ed !important;
+  border: 1px solid #35594b !important;
+}
+
+html.dark-mode .app-shell .sidebar .sidebar-motivation-card *,
+body.dark-mode .app-shell .sidebar .sidebar-motivation-card * {
+  color: inherit !important;
+}
+
+html.dark-mode .app-shell .sidebar .sidebar-menu-button,
+body.dark-mode .app-shell .sidebar .sidebar-menu-button {
+  background: #2f8f69 !important;
+  color: #ffffff !important;
+  border-color: #3ba77c !important;
+}
+
+
+/* =========================================================
+   CORREÇÃO DEFINITIVA — MODO NOITE SEM FAIXAS OU MENU BRANCOS
+   ========================================================= */
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode app-root,
+html.dark-mode .app-shell,
+html.dark-mode .main-area,
+html.dark-mode .page-content {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .app-shell > .sidebar,
+html.dark-mode .app-shell > .sidebar.mobile-open {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+  border-right-color: #303a35 !important;
+}
+
+html.dark-mode .app-shell > .sidebar .brand,
+html.dark-mode .app-shell > .sidebar .navigation,
+html.dark-mode .app-shell > .sidebar .nav-section,
+html.dark-mode .app-shell > .sidebar .sidebar-bottom-actions {
+  background: transparent !important;
+}
+
+html.dark-mode .app-shell > .sidebar .nav-item,
+html.dark-mode .app-shell > .sidebar .settings-link,
+html.dark-mode .app-shell > .sidebar .sidebar-action {
+  background: transparent !important;
+  color: #b9c7c0 !important;
+}
+
+html.dark-mode .app-shell > .sidebar .nav-item.active {
+  background: #2f8f69 !important;
+  color: #ffffff !important;
+}
+
+html.dark-mode .app-shell > .sidebar .sidebar-motivation-card {
+  background: #20382f !important;
+  color: #e8f2ed !important;
+  border-color: #35594b !important;
+}
+
+html.dark-mode .app-shell > .main-area > .topbar {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+  border-bottom-color: #303a35 !important;
+}
+
+/* Impede que componentes de página deixem uma faixa clara ao redor. */
+html.dark-mode .page-content > * {
+  background-color: transparent;
+}
+
+
+/* =========================================================
+   NOITE — ÚLTIMA CAMADA: ZERO FAIXAS BRANCAS
+   A classe dark-mode é aplicada no .app-shell em runtime.
+   ========================================================= */
+.app-shell.dark-mode,
+.app-shell.dark-mode *,
+body.dark-mode,
+body.dark-mode app-root {
+  scrollbar-color: #46534d #151b19;
+}
+
+.app-shell.dark-mode,
+.app-shell.dark-mode .main-area,
+.app-shell.dark-mode .page-content,
+.app-shell.dark-mode .topbar,
+.app-shell.dark-mode .sidebar,
+.app-shell.dark-mode .brand,
+.app-shell.dark-mode .navigation,
+.app-shell.dark-mode .nav-section,
+.app-shell.dark-mode .sidebar-bottom-actions,
+.app-shell.dark-mode .sidebar-motivation-card {
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+.app-shell.dark-mode .topbar {
+  background: #151b19 !important;
+  border-bottom-color: #303a35 !important;
+}
+
+.app-shell.dark-mode .sidebar {
+  background: #151b19 !important;
+  border-right-color: #303a35 !important;
+}
+
+.app-shell.dark-mode .page-content {
+  background: #151b19 !important;
+}
+
+/* Nunca deixar uma regra de página voltar para branco no modo noite. */
+.app-shell.dark-mode .page-content > * {
+  background-color: transparent;
+}
+
+/* Menu aberto: o drawer também é escuro. */
+.app-shell.dark-mode .sidebar.mobile-open {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+/* =========================================================
+   NOITE — SUPERFÍCIES CLARAS DO SHELL
+   ========================================================= */
+.app-shell.dark-mode .search,
+.app-shell.dark-mode .search-results,
+.app-shell.dark-mode .theme-toggle {
+  background: #202925 !important;
+  border-color: #36443d !important;
+  color: #eaf1ed !important;
+}
+
+.app-shell.dark-mode .sidebar-action:first-child {
+  background: #202925 !important;
+}
+
+.app-shell.dark-mode .mobile-top-menu-button,
+.app-shell.dark-mode .sidebar-menu-button {
+  background: #2f8f69 !important;
+  color: #fff !important;
+}
+
+
+
+/* =========================================================
+   MODO NOITE — CAMADA FINAL UNIFICADA
+   Todas as telas do app ficam escuras, sem cartões/áreas
+   brancas herdadas de estilos antigos.
+   ========================================================= */
+
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode app-root {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .app-shell,
+html.dark-mode .main-area,
+html.dark-mode .page-content {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .app-shell > .sidebar,
+html.dark-mode .app-shell > .sidebar.mobile-open {
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+  border-right: 1px solid #303a35 !important;
+}
+
+html.dark-mode .app-shell > .sidebar .brand,
+html.dark-mode .app-shell > .sidebar .navigation,
+html.dark-mode .app-shell > .sidebar .nav-section,
+html.dark-mode .app-shell > .sidebar .sidebar-bottom-actions {
+  background: transparent !important;
+}
+
+html.dark-mode .app-shell > .sidebar .nav-item,
+html.dark-mode .app-shell > .sidebar .sidebar-action {
+  background: transparent !important;
+  color: #b9c7c0 !important;
+  border-color: transparent !important;
+}
+
+html.dark-mode .app-shell > .sidebar .nav-item:hover,
+html.dark-mode .app-shell > .sidebar .sidebar-action:hover {
+  background: #202925 !important;
+  color: #eef5f1 !important;
+}
+
+html.dark-mode .app-shell > .sidebar .nav-item.active {
+  background: #2f8f69 !important;
+  color: #fff !important;
+}
+
+html.dark-mode .app-shell > .sidebar .theme-sidebar-action {
+  background: #202925 !important;
+  color: #dce7e1 !important;
+}
+
+html.dark-mode .app-shell > .sidebar .sidebar-motivation-card {
+  background: #20382f !important;
+  border-color: #35594b !important;
+  color: #e8f2ed !important;
+}
+
+html.dark-mode .app-shell > .sidebar .sidebar-menu-button {
+  background: #2f8f69 !important;
+  color: #fff !important;
+  border-color: #3ba77c !important;
+}
+
+html.dark-mode .topbar,
+html.dark-mode .main-area > .topbar {
+  background: #151b19 !important;
+  color: #eaf1ed !important;
+  border-bottom-color: #303a35 !important;
+}
+
+/* Fundos principais das páginas. */
+html.dark-mode .page-content > *,
+html.dark-mode .page-content app-today,
+html.dark-mode .page-content app-weekly-planner,
+html.dark-mode .page-content app-monthly-planner,
+html.dark-mode .page-content app-notes,
+html.dark-mode .page-content app-habits,
+html.dark-mode .page-content app-medications,
+html.dark-mode .page-content app-metric {
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+/* Cartões e painéis que ainda possam herdar #fff. */
+html.dark-mode .page-content .panel,
+html.dark-mode .page-content .agenda-panel,
+html.dark-mode .page-content .agenda-header,
+html.dark-mode .page-content .agenda-note,
+html.dark-mode .page-content .priorities-note,
+html.dark-mode .page-content .recurring-agenda,
+html.dark-mode .page-content .recurring-box,
+html.dark-mode .page-content .timeline,
+html.dark-mode .page-content .weekly-board,
+html.dark-mode .page-content .week-board,
+html.dark-mode .page-content .day-column,
+html.dark-mode .page-content .folders-section,
+html.dark-mode .page-content .folder-view,
+html.dark-mode .page-content .folder-card,
+html.dark-mode .page-content .note-card,
+html.dark-mode .page-content .empty-note,
+html.dark-mode .page-content .habits-page .habit-tracker,
+html.dark-mode .page-content .medications-page .medication-card,
+html.dark-mode .page-content .metric-card {
+  background: #202925 !important;
+  color: #eaf1ed !important;
+  border-color: #3d4943 !important;
+  box-shadow: none !important;
+}
+
+/* Prioridades: nunca mais cartão branco no modo noite. */
+html.dark-mode .page-content .priorities-note,
+html.dark-mode .page-content .agenda-note.priorities-note {
+  background: #202925 !important;
+  color: #dce7e1 !important;
+  border: 1px solid #3d4943 !important;
+}
+
+html.dark-mode .page-content .priorities-note *,
+html.dark-mode .page-content .recurring-agenda * {
+  color: #dce7e1 !important;
+}
+
+html.dark-mode .page-content input,
+html.dark-mode .page-content textarea,
+html.dark-mode .page-content select {
+  background: #202925 !important;
+  color: #eef5f1 !important;
+  border-color: #46534c !important;
+}
+
+html.dark-mode .page-content input::placeholder,
+html.dark-mode .page-content textarea::placeholder {
+  color: #91a19a !important;
+}
+
+html.dark-mode .page-content button:not(.nav-item):not(.sidebar-action) {
+  border-color: #46534c;
+}
+
+html.dark-mode .page-content .folder-icon,
+html.dark-mode .page-content .note-icon {
+  background: #dceee5 !important;
+}
+
+html.dark-mode .page-content .event-card,
+html.dark-mode .page-content .agenda-event,
+html.dark-mode .page-content .magnet-card,
+html.dark-mode .page-content .recurring-magnet,
+html.dark-mode .page-content .board-tool,
+html.dark-mode .page-content .med-row {
+  background: #29322f !important;
+  color: #eef3f0 !important;
+  border-color: #46534c !important;
+}
+
+/* Remove faixas claras criadas por margens/hosts dos componentes. */
+html.dark-mode .page-content,
+html.dark-mode .page-content::before,
+html.dark-mode .page-content::after {
+  background-color: #151b19 !important;
+}
+
+
+/* =========================================================
+   CORREÇÃO FINAL — ZERO FAIXAS BRANCAS NO MODO NOITE
+   ========================================================= */
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode app-root,
+html.dark-mode .app-shell,
+html.dark-mode .app-shell > .main-area,
+html.dark-mode .app-shell > .main-area > .page-content,
+html.dark-mode .app-shell > .main-area > .page-content > app-today,
+html.dark-mode .app-shell > .main-area > .page-content > app-weekly-planner,
+html.dark-mode .app-shell > .main-area > .page-content > app-monthly-planner,
+html.dark-mode .app-shell > .main-area > .page-content > app-notes,
+html.dark-mode .app-shell > .main-area > .page-content > app-habits,
+html.dark-mode .app-shell > .main-area > .page-content > app-medications,
+html.dark-mode .app-shell > .main-area > .page-content > app-metric {
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .app-shell > .sidebar,
+html.dark-mode .app-shell > .main-area,
+html.dark-mode .app-shell > .main-area > .page-content {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+html.dark-mode .app-shell > .main-area > .page-content {
+  overflow-x: hidden !important;
+}
+
+/* Menu lateral: nunca volta para branco no modo noite. */
+html.dark-mode .app-shell > .sidebar,
+.app-shell.dark-mode > .sidebar,
+body.dark-mode .app-shell > .sidebar {
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+/* Botão de voltar entre telas: pequeno, delicado e sem fundo branco. */
+html.dark-mode .page-back-button,
+.app-shell.dark-mode .page-back-button {
+  background: transparent !important;
+  color: #9aaba3 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* =========================================================
+   CORREÇÃO FINAL — MODO NOITE + MENU + SETA DE VOLTAR
+   ========================================================= */
+.app-shell.dark-mode,
+.app-shell.dark-mode .main-area,
+.app-shell.dark-mode .page-content {
+  background: #171b1a !important;
+  color: #edf3f0;
+}
+
+.app-shell.dark-mode .sidebar,
+.app-shell.dark-mode .topbar {
+  background: #202624 !important;
+  border-color: #343d39 !important;
+  color: #edf3f0 !important;
+}
+
+.app-shell.dark-mode .brand-name,
+.app-shell.dark-mode .brand-subtitle,
+.app-shell.dark-mode .section-title,
+.app-shell.dark-mode .nav-item,
+.app-shell.dark-mode .settings-link,
+.app-shell.dark-mode .sidebar-action {
+  color: #d6e1dc !important;
+}
+
+.app-shell.dark-mode .nav-item:hover,
+.app-shell.dark-mode .settings-link:hover,
+.app-shell.dark-mode .sidebar-action:hover {
+  background: #2a332f !important;
+}
+
+.app-shell.dark-mode .sidebar-action:first-child {
+  background: #28332e !important;
+}
+
+.app-shell.dark-mode .sidebar-menu-button,
+.app-shell.dark-mode .mobile-top-menu-button {
+  background: #2f8f69 !important;
+  border-color: #3ba77c !important;
+  color: #fff !important;
+}
+
+.app-shell.dark-mode .sidebar-motivation-card {
+  background: linear-gradient(145deg,#263a32,#213029) !important;
+  border: 1px solid #344d42 !important;
+  color: #d1e2da !important;
+}
+
+.app-shell.dark-mode .topbar .search {
+  background: #28302d !important;
+  border-color: #39443f !important;
+}
+
+.app-shell.dark-mode .topbar .search input {
+  color: #edf3f0 !important;
+}
+
+.app-shell.dark-mode .profile,
+.app-shell.dark-mode .icon-button {
+  color: #edf3f0 !important;
+}
+
+.app-shell.dark-mode .avatar {
+  background: #315746 !important;
+  color: #c5f0dc !important;
+}
+
+.page-back-button {
+  position: fixed;
+  z-index: 80;
+  left: 14px;
+  top: 78px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(118, 145, 135, .28);
+  border-radius: 50%;
+  background: rgba(245, 250, 248, .82);
+  color: #6f8179;
+  box-shadow: 0 4px 14px rgba(30,55,45,.06);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: .18s ease;
+}
+.page-back-button:hover {
+  transform: translateX(-1px);
+  border-color: #76b693;
+  background: #fff;
+  color: #3f8f6e;
+}
+.page-back-button mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+.app-shell.dark-mode .page-back-button {
+  background: rgba(40,49,46,.88) !important;
+  border-color: #485650 !important;
+  color: #b8c9c1 !important;
+}
+.app-shell.dark-mode .page-back-button:hover {
+  background: #34413b !important;
+  color: #82cda9 !important;
+}
+
+@media (max-width: 700px) {
+  .page-back-button {
+    position: absolute;
+    left: 8px;
+    top: 70px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1200px) {
+  .app-shell > .sidebar:not(.mobile-open) {
+    width: 72px !important;
+    min-width: 72px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .app-shell > .sidebar:not(.mobile-open) .brand-copy,
+  .app-shell > .sidebar:not(.mobile-open) .section-title,
+  .app-shell > .sidebar:not(.mobile-open) .nav-item span,
+  .app-shell > .sidebar:not(.mobile-open) .settings-link span,
+  .app-shell > .sidebar:not(.mobile-open) .sidebar-action span,
+  .app-shell > .sidebar:not(.mobile-open) .sidebar-motivation-card {
+    display: none !important;
+  }
+
+  .app-shell > .sidebar:not(.mobile-open) .brand,
+  .app-shell > .sidebar:not(.mobile-open) .nav-item,
+  .app-shell > .sidebar:not(.mobile-open) .settings-link,
+  .app-shell > .sidebar:not(.mobile-open) .sidebar-action {
+    justify-content: center !important;
+  }
+
+  .app-shell > .sidebar:not(.mobile-open) .sidebar-menu-button {
+    margin: 0 auto !important;
+  }
+}
+
+
+/* =========================================================
+   FIX FINAL — MODO NOITE SEM FUNDOS BRANCOS
+   ========================================================= */
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode app-root,
+html.dark-mode .app-shell,
+html.dark-mode .app-shell .main-area,
+html.dark-mode .app-shell .page-content {
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+html.dark-mode .app-shell .sidebar,
+html.dark-mode .app-shell .topbar {
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+}
+
+html.dark-mode .app-shell .sidebar {
+  border-right-color: #303a35 !important;
+}
+
+html.dark-mode .page-content app-today,
+html.dark-mode .page-content app-weekly-planner,
+html.dark-mode .page-content app-monthly-planner,
+html.dark-mode .page-content app-notes,
+html.dark-mode .page-content app-habits,
+html.dark-mode .page-content app-medications,
+html.dark-mode .page-content app-metric {
+  display: block;
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+}
+
+@media (max-width: 700px) {
+  html.dark-mode .app-shell .sidebar {
+    background: #151b19 !important;
+    color: #eaf1ed !important;
+  }
+}
+
+
+/* =========================================================
+   FIX FINAL — MODO NOITE: ZERO FUNDOS BRANCOS + MENU ESCURO
+   A classe dark-mode fica no .app-shell, então estas regras
+   não dependem de html.dark-mode.
+   ========================================================= */
+.app-shell.dark-mode,
+.app-shell.dark-mode body,
+.app-shell.dark-mode .main-area,
+.app-shell.dark-mode .page-content,
+.app-shell.dark-mode .page-content > app-today,
+.app-shell.dark-mode .page-content > app-weekly-planner,
+.app-shell.dark-mode .page-content > app-monthly-planner,
+.app-shell.dark-mode .page-content > app-notes,
+.app-shell.dark-mode .page-content > app-habits,
+.app-shell.dark-mode .page-content > app-medications,
+.app-shell.dark-mode .page-content > app-metric {
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+.app-shell.dark-mode .sidebar,
+.app-shell.dark-mode .sidebar.mobile-open,
+.app-shell.dark-mode .sidebar .brand,
+.app-shell.dark-mode .sidebar .navigation,
+.app-shell.dark-mode .sidebar .nav-section,
+.app-shell.dark-mode .sidebar .sidebar-bottom-actions {
+  background: #151b19 !important;
+  background-color: #151b19 !important;
+  color: #eaf1ed !important;
+}
+
+.app-shell.dark-mode .sidebar .nav-item,
+.app-shell.dark-mode .sidebar .sidebar-action {
+  background: transparent !important;
+  color: #b9c7c0 !important;
+}
+
+.app-shell.dark-mode .sidebar .nav-item.active {
+  background: #2f8f69 !important;
+  color: #ffffff !important;
+}
+
+.app-shell.dark-mode .sidebar .theme-sidebar-action {
+  background: #202925 !important;
+  color: #dce7e1 !important;
+}
+
+.app-shell.dark-mode .sidebar .sidebar-motivation-card {
+  background: #20382f !important;
+  color: #e8f2ed !important;
+  border-color: #35594b !important;
+}
+
+/* Home/agenda: remove os cartões claros herdados do tema claro. */
+.app-shell.dark-mode .page-content .dashboard,
+.app-shell.dark-mode .page-content .welcome,
+.app-shell.dark-mode .page-content .main-layout,
+.app-shell.dark-mode .page-content .agenda-column,
+.app-shell.dark-mode .page-content .dashboard-grid,
+.app-shell.dark-mode .page-content .home-weekly-planner {
+  background: transparent !important;
+  color: #eaf1ed !important;
+}
+
+.app-shell.dark-mode .page-content .agenda-panel {
+  background: #202624 !important;
+  color: #edf3f0 !important;
+  border-color: #343f3a !important;
+}
+
+.app-shell.dark-mode .page-content .agenda-header {
+  background: #252e2b !important;
+  color: #edf3f0 !important;
+}
+
+.app-shell.dark-mode .page-content .agenda-note,
+.app-shell.dark-mode .page-content .priorities-note,
+.app-shell.dark-mode .page-content .recurring-agenda,
+.app-shell.dark-mode .page-content .recurring-box {
+  background: #202925 !important;
+  color: #dce7e1 !important;
+  border-color: #3d4943 !important;
+}
+
+.app-shell.dark-mode .page-content .priority-add input,
+.app-shell.dark-mode .page-content input,
+.app-shell.dark-mode .page-content textarea,
+.app-shell.dark-mode .page-content select {
+  background: #202925 !important;
+  color: #eef5f1 !important;
+  border-color: #46534c !important;
+}
+
+.app-shell.dark-mode .page-content .agenda-event,
+.app-shell.dark-mode .page-content .med-row,
+.app-shell.dark-mode .page-content .panel {
+  background: #202925 !important;
+  color: #eaf1ed !important;
+  border-color: #3d4943 !important;
+}
+
+/* Seta delicada para voltar à tela anterior, sempre dentro do conteúdo. */
+.app-shell .page-content {
+  position: relative !important;
+}
+
+.page-back-button {
+  position: absolute !important;
+  left: 12px !important;
+  top: 12px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #82928b !important;
+  box-shadow: none !important;
+  opacity: .72 !important;
+  backdrop-filter: none !important;
+}
+
+.page-back-button:hover {
+  background: rgba(72, 121, 101, .10) !important;
+  color: #69ad8d !important;
+  opacity: 1 !important;
+  transform: translateX(-1px) !important;
+}
+
+.app-shell.dark-mode .page-back-button {
+  background: transparent !important;
+  color: #91a39b !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.app-shell.dark-mode .page-back-button:hover {
+  background: rgba(105, 173, 141, .10) !important;
+  color: #82cda9 !important;
+}
+
+@media (max-width: 700px) {
+  .page-back-button {
+    left: 7px !important;
+    top: 8px !important;
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .app-shell.dark-mode .sidebar.mobile-open {
+    background: #151b19 !important;
+    background-color: #151b19 !important;
+  }
+}

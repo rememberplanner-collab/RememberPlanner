@@ -1,0 +1,8 @@
+{
+  "name": "planner-vida",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist/planner-de-vida-frontend/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
