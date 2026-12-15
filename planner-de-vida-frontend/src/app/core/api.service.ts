@@ -59,7 +59,7 @@ export class ApiService {
     const host = window.location.hostname;
     return host === 'localhost' || host === '127.0.0.1'
         ? 'http://localhost:8080/api'
-        : 'https://planner-api-mesh.onrender.com/api';
+        : 'https://rememberplanner.onrender.com/api';
   }
 
   login(email: string, password: string, rememberMe = true) {
