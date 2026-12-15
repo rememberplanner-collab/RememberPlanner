@@ -111,7 +111,8 @@ export class ApiService {
   }
 
   googleConfig() {
-    return this.http.get<{ clientId: string }>(`${this.base}/auth/google/config`);
+    const cacheBust = Date.now();
+    return this.http.get<{ clientId: string }>(`${this.base}/auth/google/config?_=${cacheBust}`);
   }
 
   googleLogin(credential: string, rememberMe = true) {
