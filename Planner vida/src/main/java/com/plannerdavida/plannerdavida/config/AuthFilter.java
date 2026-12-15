@@ -14,14 +14,14 @@ import java.util.Arrays;
 
 @Component
 public class AuthFilter extends OncePerRequestFilter {
-    private static final String CLOUDFLARE_WORKERS_ORIGIN = "https://rememberplanner.rememberplanner.workers.dev";
+    private static final String CLOUDFLARE_WORKERS_ORIGIN = "https://remember.rememberplanner.workers.dev";
 
     private final AuthService auth;
     private final String allowedOrigins;
 
     public AuthFilter(
             AuthService auth,
-            @Value("${app.cors.allowed-origins:http://localhost:4200,http://127.0.0.1:4200,https://rememberplanner.rememberplanner.workers.dev}") String allowedOrigins
+            @Value("${app.cors.allowed-origins:http://localhost:4200,http://127.0.0.1:4200,https://remember.rememberplanner.workers.dev}") String allowedOrigins
     ) {
         this.auth = auth;
         this.allowedOrigins = allowedOrigins;

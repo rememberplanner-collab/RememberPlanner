@@ -7,9 +7,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
-    private static final String CLOUDFLARE_WORKERS_ORIGIN = "https://rememberplanner.rememberplanner.workers.dev";
+    private static final String CLOUDFLARE_WORKERS_ORIGIN = "https://remember.rememberplanner.workers.dev";
 
-    @Value("${app.cors.allowed-origins:http://localhost:4200,http://127.0.0.1:4200,https://rememberplanner.rememberplanner.workers.dev}")
+    @Value("${app.cors.allowed-origins:http://localhost:4200,http://127.0.0.1:4200,https://remember.rememberplanner.workers.dev}")
     private String allowedOrigins;
 
     @Override
